@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#5046e5"/><g transform="translate(68 58) scale(1.04)"><g transform="translate(48 48) scale(1.22) rotate(-45)" fill="#ffffff">
+<path id="loop" d="M 7 -23 H -15 A 23 23 0 0 0 -15 23 L -4 12 H -15 A 12 12 0 0 1 -15 -12 H -4 Z"/>
+<path d="M 7 -23 H -15 A 23 23 0 0 0 -15 23 L -4 12 H -15 A 12 12 0 0 1 -15 -12 H -4 Z" transform="rotate(180)"/>
+<path d="M -20 5.5 L -9 -5.5 H 20 L 9 5.5 Z"/>
+</g><text x="113" y="74" fill="#ffffff" font-family="Liberation Sans" font-size="78" font-weight="bold" letter-spacing="-4">LoopNotch</text></g><g transform="translate(660 3) scale(1)">
+<g stroke="#bdb6ff" stroke-width="5" fill="none">
+<path d="M0 50h1000"/>
+<path d="M56 50C144 50 112 173 206 173h600"/>
+<path d="M240 173c80 0 56 113 140 113h500"/>
+</g>
+<circle cx="56" cy="50" r="16" stroke="#5544db" stroke-width="10" fill="#fff"/><circle cx="238" cy="50" r="16" stroke="#5544db" stroke-width="10" fill="#c6c1ff"/><circle cx="422" cy="50" r="16" stroke="#5544db" stroke-width="10" fill="#c6c1ff"/><circle cx="512" cy="50" r="16" stroke="#5544db" stroke-width="10" fill="#c6c1ff"/><circle cx="240" cy="173" r="16" stroke="#5544db" stroke-width="10" fill="#c6c1ff"/><circle cx="468" cy="173" r="16" stroke="#5544db" stroke-width="10" fill="#fff"/><circle cx="556" cy="173" r="16" stroke="#5544db" stroke-width="10" fill="#c6c1ff"/><circle cx="452" cy="286" r="16" stroke="#5544db" stroke-width="10" fill="#fff"/><circle cx="640" cy="286" r="16" stroke="#5544db" stroke-width="10" fill="#c6c1ff"/>
+</g><g fill="white" font-family="Liberation Sans" font-weight="bold" letter-spacing="-4" font-size="86"><text x="70" y="376">The test passed.</text><text x="70" y="472">On which branch?</text></g><text x="74" y="563" font-family="Liberation Mono" font-size="25" fill="#e1dfff">LoopNotch   /   Offline AI session review</text></svg>

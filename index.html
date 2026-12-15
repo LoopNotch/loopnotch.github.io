@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoopNotch — Review AI coding sessions offline</title>
+  <meta name="description" content="Compare test runs across Codex, Claude Code, OpenCode and Antigravity sessions. Spot repeated failures and prepare a handoff in one offline HTML file.">
+  <link rel="canonical" href="https://loopnotch.github.io/">
+  <meta property="og:title" content="LoopNotch — The test passed. On which branch?">
+  <meta property="og:description" content="Review test results across AI coding sessions and prepare your next handoff. One offline HTML file.">
+  <meta property="og:url" content="https://loopnotch.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://loopnotch.github.io/brand/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="./"><img src="brand/mark.svg" width="38" height="38" alt="">LoopNotch</a>
+  <nav><a href="#demo" data-ru="Пример">Example</a><a href="guide.html#logs" data-ru="Где найти журналы">Find your logs</a><a href="guide.html#privacy" data-ru="Приватность">Privacy</a></nav>
+  <div class="tools">
+    <button id="lang" aria-label="Переключить на русский"><span>EN</span> / <span>RU</span></button>
+    <button id="mode" aria-label="Theme" data-ru-label="Тема"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></button>
+    <a class="git" aria-label="GitHub" href="https://github.com/LoopNotch/loopnotch"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.02.37-2.54-.49-2.7-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.79-.2-3.66-.89-3.66-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.92c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.88 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+  </div>
+</div></header>
+<main>
+<div class="wrap hero">
+ <div class="intro">
+  <a class="tag" href="https://github.com/LoopNotch/loopnotch/releases/tag/v0.3.1"><i></i>v0.3.1 <span>·</span> MPL 2.0 ↗</a>
+  <h1><span data-ru="Тест прошёл.">The test passed.</span><br><em data-ru="На какой ветке?">On which branch?</em></h1>
+  <p data-ru="Сравните запуски тестов из разных сессий ИИ-агентов. Найдите повторные ошибки и передайте следующему агенту список проверок.">Compare test runs across AI coding sessions. Spot repeated failures and tell your next agent what still needs checking.</p>
+  <div class="actions">
+   <a class="download" href="https://github.com/LoopNotch/loopnotch/releases/download/v0.3.1/LoopNotch.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-ru="Скачать LoopNotch">Download LoopNotch</span></a>
+   <a class="textlink" href="#demo"><span data-ru="Как это работает">See how it works</span> ↓</a>
+  </div>
+  <small data-ru="Один HTML-файл · Без установки · Работает офлайн">One HTML file · No install · Works offline</small>
+ </div>
+ <div class="visual">
+  <section class="terminal" aria-label="Atlas">
+   <div class="head"><code><b>$</b> pytest tests/test_auth.py -q</code><span data-ru="Пример">Example</span></div>
+   <div class="graph" aria-hidden="true">
+     <svg viewBox="0 0 440 124" preserveAspectRatio="none">
+       <path d="M0 94H440" stroke="#656781"/><path d="M15 94C56 94 52 31 96 31H348" stroke="#9e96ff"/>
+     </svg>
+     <code class="feat">feat/auth-refresh</code><code class="main">main</code>
+     <span class="point a">×</span><span class="point b">×</span><span class="point c">×</span><span class="point d">✓</span>
+   </div>
+   <div class="tabs"><button class="active" aria-pressed="true" data-ru="Запуски">Runs</button><button aria-pressed="false" data-ru="Сводка агенту">Handoff</button></div>
+   <div class="runs">
+    <div><time>09:04</time><strong>Codex</strong><code>f4e3d2c</code><span data-ru="Ошибка">Failed</span></div>
+    <div><time>09:14</time><strong>Claude Code</strong><code>f4e3d2c</code><span data-ru="Ошибка">Failed</span></div>
+    <div><time>09:22</time><strong>OpenCode</strong><code>f4e3d2c</code><span data-ru="Ошибка">Failed</span></div>
+    <div class="pass"><time>09:28</time><strong>Antigravity</strong><code>9a8b7c6</code><span data-ru="Успех">Passed</span></div>
+   </div>
+   <div class="handoff" hidden>
+    <p data-ru="Тест авторизации трижды завершился ошибкой на рабочей ветке. Успешный запуск был только на main. Проверьте файл с тестовыми данными и повторите тест на исходной ветке.">The auth test failed three times on the feature branch. It only passed on main. Check the missing fixture and rerun the test on the original branch.</p>
+    <button data-ru="Скопировать пример">Copy example</button>
+   </div>
+  </section>
+ </div>
+</div>
+<section class="agents"><div class="wrap">
+ <span data-ru="Форматы журналов">Works with</span>
+ <b><svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#2879e9"/><path d="m6 8 4 4-4 4m6 0h5" stroke="white" fill="none" stroke-width="2"/></svg>Codex</b>
+ <b><svg viewBox="0 0 24 24" stroke="#d8744c" stroke-width="2.6" stroke-linecap="round"><path d="M12 2v20M2 12h20M7 3.34l10 17.32M3.34 7l17.32 10M7 20.66l10-17.32M3.34 17l17.32-10" transform="rotate(6 12 12)"/></svg>Claude Code</b>
+ <b><svg viewBox="0 0 24 24"><path fill-rule="evenodd" fill="currentColor" d="M2 2h20v20H2zM7 6v12h10V6z"/></svg>OpenCode</b>
+ <b><svg viewBox="0 0 24 24" fill="none"><path d="M2 19Q7 19 10 7Q12 1 14 7Q17 19 22 19" stroke="#8281fb" stroke-width="3.5"/></svg>Antigravity <small data-ru="экспериментально">experimental</small></b>
+</div></section>
+<section class="wrap report" id="demo">
+ <div><h2 data-ru="Разберите пример в демо Atlas">Try the Atlas demo</h2><p data-ru="Откройте скачанный файл и выберите тест авторизации. Раскройте первый и последний запуски, сравните ветки и посмотрите сводку. Свои журналы пока не нужны.">Open the downloaded file and select the auth test. Expand the first and last runs, compare their branches, then review the handoff. The sample uses fictional logs.</p></div>
+ <a href="images/branches-en.png" id="preview"><img src="images/branches-en.png" alt="LoopNotch – Atlas" width="1376" height="931" loading="lazy"></a>
+</section>
+<section class="wrap more">
+ <div><h2 data-ru="Проверьте свой проект">Check your own project</h2><p data-ru="Выберите журналы двух сессий. Обработка идёт локально. Отчёт показывает только записи в журналах и не видит текущую рабочую папку.">Import two sessions from one project. Logs stay on your device. The report can only see recorded events and cannot inspect your current working tree.</p>
+ <a href="guide.html#logs" data-ru="Где найти журналы →">Find your logs →</a></div>
+ <div><h2 data-ru="Что вы проверили заново?">What did you rerun?</h2><p data-ru="Расскажите, какое решение изменилось после просмотра отчёта. Не прикладывайте к отзыву рабочие файлы, журналы и ключи.">Tell us what you changed after reading the report. Leave out private files, session logs and credentials when posting on GitHub.</p>
+ <a href="https://github.com/LoopNotch/loopnotch/issues/new?template=feedback.yml" data-ru="Поделиться отзывом ↗">Give feedback ↗</a></div>
+</section>
+</main>
+<footer><div class="wrap"><b>LoopNotch</b><a href="guide.html" data-ru="Руководство">Guide</a><a href="https://github.com/LoopNotch/loopnotch/releases/tag/v0.3.1" data-ru="Релиз и SHA-256">Release &amp; SHA-256</a><a href="https://github.com/LoopNotch/loopnotch/blob/main/LICENSE">MPL 2.0</a><a href="https://github.com/LoopNotch/loopnotch">GitHub ↗</a></div></footer>
+</body>
+</html>

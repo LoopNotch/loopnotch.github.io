@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="LoopNotch">
+<rect width="96" height="96" fill="#5046e5"/><g transform="translate(48 48) scale(0.96) rotate(-45)" fill="white">
+<path id="loop" d="M 7 -23 H -15 A 23 23 0 0 0 -15 23 L -4 12 H -15 A 12 12 0 0 1 -15 -12 H -4 Z"/>
+<path d="M 7 -23 H -15 A 23 23 0 0 0 -15 23 L -4 12 H -15 A 12 12 0 0 1 -15 -12 H -4 Z" transform="rotate(180)"/>
+<path d="M -20 5.5 L -9 -5.5 H 20 L 9 5.5 Z"/>
+</g>
+</svg>
