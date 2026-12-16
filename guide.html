@@ -788,7 +788,7 @@
         <a class="brand" href="./">
           <img width="30" height="30" alt="" src="brand/mark.svg">
           <span>LoopNotch</span>
-          <span class="version-pill">0.3.1</span>
+          <span class="version-pill">0.4.0</span>
         </a>
 
         <nav class="nav-links" aria-label="Section navigation">
@@ -852,7 +852,7 @@
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/LoopNotch/loopnotch/releases/download/v0.3.1/LoopNotch.html" download="LoopNotch.html">
+            <a class="btn btn-primary" href="https://github.com/LoopNotch/loopnotch/releases/download/v0.4.0/LoopNotch.html" download="LoopNotch.html">
               <span data-i18n="downloadPrimary">Download LoopNotch.html</span>
             </a>
             <a id="releases-link" class="btn btn-secondary" href="#verify-sha256">
@@ -1141,6 +1141,16 @@
         </div>
       </section>
 
+      <section class="section" id="ccusage">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="usageHeading">Optional ccusage import</h2>
+            <p data-i18n="usageBody">Export a session report from ccusage, then add it to your Claude Code or Codex logs. LoopNotch matches explicit session IDs and counts each session once.</p>
+            <a class="btn btn-secondary" id="usageLink" href="ccusage/" data-i18n="usageLink">Try the ccusage example →</a>
+          </div>
+        </div>
+      </section>
+
       <section class="section" id="privacy">
         <div class="container">
           <div class="section-head">
@@ -1257,7 +1267,7 @@
 
     <footer>
       <div class="container footer-inner">
-        <span data-i18n="footerLeft">LoopNotch 0.3.1 · Guide</span>
+        <span data-i18n="footerLeft">LoopNotch 0.4.0 · Guide</span>
         <span data-i18n="footerRight">MPL 2.0</span>
       </div>
     </footer>
@@ -1356,7 +1366,10 @@
             copyQuestionsBtn: 'Copy 4 questions',
             feedbackGuide:
               'When hosted on GitHub Pages, the buttons above open the Feedback and Bug report issue forms directly. Locally via file://, copy the 4 questions or use .github/ISSUE_TEMPLATE/feedback.yml and bug_report.yml in the repository.',
-            footerLeft: 'LoopNotch 0.3.1 · Guide',
+            usageHeading: 'Optional ccusage import',
+            usageBody: 'Export a session report from ccusage, then add it to your Claude Code or Codex logs. LoopNotch matches explicit session IDs and counts each session once.',
+            usageLink: 'Try the ccusage example →',
+            footerLeft: 'LoopNotch 0.4.0 · Guide',
             footerRight: 'MPL 2.0',
           },
           ru: {
@@ -1450,7 +1463,10 @@
             copyQuestionsBtn: 'Скопировать 4 вопроса',
             feedbackGuide:
               'При публикации на GitHub Pages кнопки выше открывают формы Feedback и Bug report напрямую. Локально через file:// скопируйте 4 вопроса или используйте файлы .github/ISSUE_TEMPLATE/feedback.yml и bug_report.yml в репозитории.',
-            footerLeft: 'LoopNotch 0.3.1 · Руководство',
+            usageHeading: 'Дополнительный отчёт ccusage',
+            usageBody: 'Добавьте отчёт ccusage к журналам Claude Code или Codex. LoopNotch сопоставит сессии по точным идентификаторам и учтёт каждую сессию в общем итоге один раз.',
+            usageLink: 'Открыть пример с ccusage →',
+            footerLeft: 'LoopNotch 0.4.0 · Руководство',
             footerRight: 'MPL 2.0',
           },
         };
@@ -1495,7 +1511,7 @@
         var githubBase = 'https://github.com/LoopNotch/loopnotch';
         if (githubBase) {
           var primary = document.querySelector('a[download="LoopNotch.html"]');
-          if (primary) primary.href = githubBase + '/releases/download/v0.3.1/LoopNotch.html';
+          if (primary) primary.href = githubBase + '/releases/download/v0.4.0/LoopNotch.html';
           var relLink = document.getElementById('releases-link');
           if (relLink) {
             relLink.setAttribute('href', githubBase + '/releases');
@@ -1519,6 +1535,7 @@
         }
 
         function applyLang() {
+          document.getElementById('usageLink').href = 'ccusage/?lang='+state.lang;
           document.querySelector('.brand').href = './?lang='+state.lang;
           var dict = DICT[state.lang] || DICT.en;
           document.documentElement.setAttribute('lang', state.lang);

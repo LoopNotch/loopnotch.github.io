@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ccusage for Claude Code and Codex · LoopNotch</title>
+  <meta name="description" content="Match ccusage JSON to Claude Code and Codex logs offline. See which sessions still have open tests and compare their token usage.">
+  <link rel="canonical" href="https://loopnotch.github.io/ccusage/">
+  <meta property="og:title" content="Which check comes first? LoopNotch with ccusage">
+  <meta property="og:description" content="Compare two open checks with session totals from ccusage. Try the interactive example without uploading files.">
+  <meta property="og:url" content="https://loopnotch.github.io/ccusage/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://loopnotch.github.io/brand/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css?v=040">
+  <script defer src="../site.js?v=040"></script>
+  <link rel="stylesheet" href="usage.css">
+  <script defer src="usage.js"></script>
+</head>
+<body data-title-ru="ccusage для Claude Code и Codex · LoopNotch">
+<header><div class="wrap bar">
+  <a class="brand" href="../" data-local><img src="../brand/mark.svg" width="38" height="38" alt="">LoopNotch</a>
+  <nav><a href="#setup" data-ru="Как подключить">Set up</a><a href="../guide.html#logs" data-ru="Где найти журналы">Find your logs</a><a href="../guide.html#privacy" data-ru="Приватность">Privacy</a></nav>
+  <div class="tools">
+    <button id="lang" aria-label="Переключить на русский"><span>EN</span> / <span>RU</span></button>
+    <button id="mode" aria-label="Theme" data-ru-label="Тема"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></button>
+    <a class="git" aria-label="GitHub" href="https://github.com/LoopNotch/loopnotch"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.02.37-2.54-.49-2.7-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.79-.2-3.66-.89-3.66-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.92c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.88 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+  </div>
+</div></header>
+<main>
+<section class="wrap hero">
+ <div class="intro">
+  <a class="tag" href="https://ccusage.com/guide/session-reports"><i></i>LoopNotch 0.4.0 <span>×</span> ccusage ↗</a>
+  <h1><span data-ru="Что проверить">Which check</span><br><em data-ru="в первую очередь?">comes first?</em></h1>
+  <p data-ru="Тест авторизации при оформлении заказа прошёл на main, а в рабочей ветке исправление ещё не подтверждено. Сравните расход сессий Claude Code и Codex, чтобы выбрать, с чего начать разбор.">The checkout login test passed on main. The fix on your feature branch is still unverified. Compare token usage across Claude Code and Codex sessions to decide where to look first.</p>
+  <div class="actions">
+   <a class="download" href="https://github.com/LoopNotch/loopnotch/releases/download/v0.4.0/LoopNotch.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-ru="Скачать LoopNotch">Download LoopNotch</span></a>
+   <a class="textlink" href="#setup" data-ru="Как подключить ↓">Set up ccusage ↓</a>
+  </div>
+  <small data-ru="Бесплатно · Без аккаунта · Журналы остаются у вас">Free · No account · Your logs stay on your device</small>
+ </div>
+ <div class="visual">
+  <section class="terminal sample" aria-label="Interactive example" data-ru-label="Интерактивный пример">
+   <div class="head"><code data-ru="Две открытые проверки">Two open checks</code><span data-ru="Учебный пример">Fictional example</span></div>
+   <div class="switch" role="group" aria-label="Sort order" data-ru-label="Порядок проверок">
+    <button aria-pressed="false" data-sort="default" data-ru="Без отчёта">Logs only</button>
+    <button aria-pressed="true" data-sort="tokens" data-ru="С ccusage">With ccusage</button>
+   </div>
+   <div id="ranking" aria-live="polite">
+    <article id="checkout"><div><code>test_checkout_auth.py</code><b data-ru="69 800">69,800</b></div>
+     <p data-ru="Две ошибки на feat/checkout-v2. Успех только на main.">Failed twice on feat/checkout-v2. Passed only on main.</p>
+     <div class="meter"></div></article>
+    <article id="export"><div><code>test_csv_export.py</code><b data-ru="5 500">5,500</b></div>
+     <p data-ru="Три ошибки на feat/csv-export. Успешного запуска нет.">Failed three times on feat/csv-export. No passing run.</p>
+     <div class="meter"></div></article>
+   </div>
+   <div class="total"><span data-ru="4 сессии · 75 300 токенов">4 sessions · 75,300 tokens</span><span data-ru="Оценка $0,1749">$0.1749 estimate</span></div>
+   <div class="without" hidden data-ru="Первым идёт тест с тремя ошибками. Расход неизвестен.">The test with three failures comes first. Usage is unknown.</div>
+  </section>
+ </div>
+</section>
+<section class="explain"><div class="wrap">
+ <h2 data-ru="Почему изменился порядок?">Why did the order change?</h2>
+ <div><p data-ru="Обе проверки остаются открытыми. С отчётом ccusage на первое место выходит тест авторизации. На связанные с ним сессии пришлось 69 800 токенов.">Both checks remain open. With ccusage, the checkout login test moves up because its sessions used 69,800 tokens.</p>
+ <p data-ru="В одной из этих сессий запускали и проверку типов. Её 41 200 токенов входят в итог один раз. Определить расход отдельной команды по этому отчёту нельзя.">One of those sessions also ran a type check. Its 41,200 tokens count once in the total. The report can’t isolate the cost of a single command.</p></div>
+</div></section>
+<section class="wrap setup" id="setup">
+ <h2 data-ru="Как подключить ccusage">Use your own sessions</h2>
+ <ol>
+  <li><div><h3 data-ru="Откройте LoopNotch">Open LoopNotch</h3>
+   <p><a href="https://github.com/LoopNotch/loopnotch/releases/download/v0.4.0/LoopNotch.html" data-ru="Скачайте HTML">Download the HTML</a> <span data-ru="и откройте его в браузере на компьютере. Чтобы повторить пример без своих файлов, выберите «Учебный пример» и переключите порядок проверок.">and open it in a desktop browser. To try the example without your own files, choose Priority tutorial and switch the sort order.</span></p></div></li>
+  <li><div><h3 data-ru="Сохраните отчёт по сессиям">Export a session report</h3>
+   <p><span data-ru="Если у вас установлен">If you have</span> <a href="https://ccusage.com/guide/session-reports">ccusage</a><span data-ru=", выполните команду в папке, где ещё нет файла с таким именем. Символ &gt; перезаписывает файл."> installed, run this in a folder where the filename is unused. The &gt; operator overwrites an existing file.</span></p>
+   <div class="cmd"><code id="command">ccusage session --offline --json &gt; ccusage-session.json</code><button id="copy" data-ru="Скопировать">Copy</button></div>
+   <div class="optional"><span data-ru="Для отчёта без цен добавьте">For tokens only, add</span> <code>--no-cost</code> <span data-ru="перед символом">before</span> <code>&gt;</code>.</div>
+  </div></li>
+  <li><div><h3 data-ru="Добавьте JSON к журналам">Drop the JSON alongside your logs</h3>
+   <p><span data-ru="Перетащите отчёт и">Drop the export and your</span> <a href="../guide.html#logs" data-ru="журналы Claude Code или Codex">Claude Code or Codex logs</a> <span data-ru="в окно LoopNotch. Включите «Сначала сессии с открытыми проверками». Загрузка данных на сайт не требуется.">into the downloaded app. Choose Open-check sessions first. No upload is required.</span></p>
+   <p data-ru="LoopNotch сопоставляет точные ID сессий. При неоднозначном совпадении расход остаётся неизвестным. Проверено на вымышленных данных с ccusage 20.1.3. Оценка в долларах может отличаться от суммы списания.">LoopNotch matches exact session IDs and leaves ambiguous matches unlinked. Tested with ccusage 20.1.3 on fictional data. USD estimates can differ from your bill.</p>
+  </div></li>
+ </ol>
+ <p class="feedback"><a href="https://github.com/LoopNotch/loopnotch/issues/new?template=feedback.yml" data-ru="Что вы решили проверить первым? ↗">What did you decide to check first? ↗</a> <span data-ru="Не прикладывайте журналы, приватный код или отчёты.">Keep private logs, code and reports out of public feedback.</span></p>
+</section>
+</main>
+<footer><div class="wrap"><b>LoopNotch</b><a href="../guide.html" data-ru="Руководство">Guide</a><a href="https://github.com/LoopNotch/loopnotch/releases/tag/v0.4.0" data-ru="Релиз и SHA-256">Release &amp; SHA-256</a><a href="https://github.com/LoopNotch/loopnotch/blob/main/LICENSE">MPL 2.0</a><a href="https://github.com/LoopNotch/loopnotch">GitHub ↗</a></div></footer>
+</body>
+</html>
