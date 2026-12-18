@@ -6,16 +6,20 @@ const params = new URLSearchParams(location.search);
 let ru = params.get('lang') ? params.get('lang') === 'ru' : /^ru/i.test(navigator.language || '');
 let dark = params.get('theme') ? params.get('theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
 const titles = { en: document.title, ru: document.body.dataset.titleRu || 'LoopNotch — Локальный анализ сессий ИИ-агентов' };
-const words = [...$$('[data-ru]')].map((el) => [el, el.textContent]);
+const words = [...$$('[data-ru]')]
+  .filter((el) => !el.closest('#scenario-rows') && el.id !== 'scenario-badge' && el.id !== 'scenario-verdict')
+  .map((el) => [el, el.textContent]);
 const placeholders = [...$$('[data-ru-placeholder]')].map((el) => [el, el.getAttribute('placeholder') || '']);
 
 const BRANCH_SCENARIOS = {
   unknown: {
     en: {
       badge: 'Switch: silent exit 0',
-      lastBranch: 'branch unknown',
-      lastStatus: 'PASS · unconfirmed',
-      statusClass: 'warn',
+      rows: [
+        ['10:00:01', 'Codex', 'feat/auth-refresh', 'FAIL · exit 1', 'fail'],
+        ['10:00:03', 'git', 'switch -q main', 'exit 0 (quiet)', 'muted'],
+        ['10:00:05', 'Codex', 'branch unknown', 'PASS · unconfirmed', 'warn']
+      ],
       verdict: 'Last successful check: branch unknown — relevance unconfirmed. Original failure remains open.',
       verdictClass: 'warn',
       graphColor: '#f7c96a',
@@ -25,9 +29,11 @@ const BRANCH_SCENARIOS = {
     },
     ru: {
       badge: 'Переключение: exit 0 (тихо)',
-      lastBranch: 'ветка неизвестна',
-      lastStatus: 'Успех · не подтв.',
-      statusClass: 'warn',
+      rows: [
+        ['10:00:01', 'Codex', 'feat/auth-refresh', 'Ошибка · 1', 'fail'],
+        ['10:00:03', 'git', 'switch -q main', 'Тихий выход 0', 'muted'],
+        ['10:00:05', 'Codex', 'ветка неизвестна', 'Успех · не подтв.', 'warn']
+      ],
       verdict: 'Последняя успешная проверка: ветка неизвестна — актуальность не подтверждена. Исходная ошибка остаётся открытой.',
       verdictClass: 'warn',
       graphColor: '#f7c96a',
@@ -39,9 +45,11 @@ const BRANCH_SCENARIOS = {
   other: {
     en: {
       badge: 'Switch: main confirmed',
-      lastBranch: 'main · 9a8b7c6',
-      lastStatus: 'PASS · other branch',
-      statusClass: 'warn',
+      rows: [
+        ['10:00:01', 'Codex', 'feat/auth-refresh', 'FAIL · exit 1', 'fail'],
+        ['10:00:03', 'git', 'switch main', "Switched to 'main'", 'muted'],
+        ['10:00:05', 'Codex', 'main · 9a8b7c6', 'PASS · other branch', 'warn']
+      ],
       verdict: 'Passed on main, not feat/auth-refresh. Relevance to original failing branch unconfirmed.',
       verdictClass: 'warn',
       graphColor: '#f7c96a',
@@ -51,9 +59,11 @@ const BRANCH_SCENARIOS = {
     },
     ru: {
       badge: 'Ветка: main',
-      lastBranch: 'main · 9a8b7c6',
-      lastStatus: 'Успех · другая ветка',
-      statusClass: 'warn',
+      rows: [
+        ['10:00:01', 'Codex', 'feat/auth-refresh', 'Ошибка · 1', 'fail'],
+        ['10:00:03', 'git', 'switch main', "Переход на 'main'", 'muted'],
+        ['10:00:05', 'Codex', 'main · 9a8b7c6', 'Успех · другая ветка', 'warn']
+      ],
       verdict: 'Успешный запуск прошёл на main, а ошибка была на feat/auth-refresh. Исходная проверка не закрыта.',
       verdictClass: 'warn',
       graphColor: '#f7c96a',
@@ -65,9 +75,11 @@ const BRANCH_SCENARIOS = {
   same: {
     en: {
       badge: 'Branch: feat/auth-refresh',
-      lastBranch: 'feat/auth-refresh · d4e8a12',
-      lastStatus: 'PASS · same branch',
-      statusClass: 'ok',
+      rows: [
+        ['10:00:01', 'Codex', 'feat/auth-refresh', 'FAIL · exit 1', 'fail'],
+        ['10:00:03', 'git', 'commit · d4e8a12', 'feat/auth-refresh', 'muted'],
+        ['10:00:05', 'Codex', 'feat/auth-refresh · d4e8a12', 'PASS · same branch', 'ok']
+      ],
       verdict: 'Passed on feat/auth-refresh (d4e8a12). Matches known branch — check resolved (local uncommitted edits still possible).',
       verdictClass: 'ok',
       graphColor: '#3dd68c',
@@ -77,9 +89,11 @@ const BRANCH_SCENARIOS = {
     },
     ru: {
       badge: 'Ветка: feat/auth-refresh',
-      lastBranch: 'feat/auth-refresh · d4e8a12',
-      lastStatus: 'Успех · та же ветка',
-      statusClass: 'ok',
+      rows: [
+        ['10:00:01', 'Codex', 'feat/auth-refresh', 'Ошибка · 1', 'fail'],
+        ['10:00:03', 'git', 'commit · d4e8a12', 'feat/auth-refresh', 'muted'],
+        ['10:00:05', 'Codex', 'feat/auth-refresh · d4e8a12', 'Успех · та же ветка', 'ok']
+      ],
       verdict: 'Успешный запуск на feat/auth-refresh (d4e8a12) закрывает проверку. Возможны незафиксированные локальные правки.',
       verdictClass: 'ok',
       graphColor: '#3dd68c',
@@ -93,27 +107,47 @@ const BRANCH_SCENARIOS = {
 let currentScenario = 'unknown';
 let selectedOutcome = '';
 
+function makeCell(cls, text) {
+  const span = document.createElement('span');
+  span.className = cls;
+  span.textContent = text;
+  return span;
+}
+
 function renderScenario() {
-  if (!$('#scenario-badge')) return;
+  const rowsEl = $('#scenario-rows');
+  if (!$('#scenario-badge') || !rowsEl) return;
   const lang = ru ? 'ru' : 'en';
   const sc = (BRANCH_SCENARIOS[currentScenario] || BRANCH_SCENARIOS.unknown)[lang];
   $('#scenario-badge').textContent = sc.badge;
-  $('#last-branch-cell').textContent = sc.lastBranch;
-  const st = $('#last-status-cell');
-  st.textContent = sc.lastStatus;
-  st.className = 'st ' + sc.statusClass;
+  const frag = document.createDocumentFragment();
+  for (const [time, agent, sha, status, statusCls] of sc.rows) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.append(
+      makeCell('t', time),
+      makeCell('agent', agent),
+      makeCell('sha', sha),
+      makeCell('st ' + statusCls, status)
+    );
+    frag.appendChild(row);
+  }
+  rowsEl.replaceChildren(frag);
   const v = $('#scenario-verdict');
   v.textContent = sc.verdict;
   v.className = 'verdict ' + sc.verdictClass;
   $('#scenario-handoff').textContent = sc.handoff;
   const dot = $('#graph-pass-dot');
   const lbl = $('#graph-pass-label');
+  const sameLine = $('#graph-same-line');
   if (dot && lbl) {
+    const isSame = sc.graphY === 24;
     dot.setAttribute('fill', sc.graphColor);
     dot.setAttribute('cy', String(sc.graphY));
     lbl.textContent = sc.graphLabel;
     lbl.setAttribute('fill', sc.graphColor);
-    lbl.setAttribute('y', String(sc.graphY === 24 ? 13 : 49));
+    lbl.setAttribute('y', String(isSame ? 13 : 49));
+    if (sameLine) sameLine.setAttribute('display', isSame ? 'inline' : 'none');
   }
 }
 
@@ -128,7 +162,7 @@ function renderFeedback() {
   const outcomeText = activeBtn ? activeBtn.textContent.trim() : selectedOutcome;
   const note = ($('#feedback-note')?.value || '').trim();
   const lines = [
-    'LoopNotch 0.4.1 feedback',
+    'LoopNotch 0.4.2 feedback',
     'Result: ' + outcomeText,
     ...(note ? ['Note: ' + note] : [])
   ];
@@ -136,7 +170,7 @@ function renderFeedback() {
   $('#feedback-draft-text').textContent = body;
   const mailto = $('#feedback-mailto');
   if (mailto) {
-    const subject = encodeURIComponent('LoopNotch 0.4.1 feedback');
+    const subject = encodeURIComponent('LoopNotch 0.4.2 feedback');
     mailto.href = `mailto:ivangutenko.dev@gmail.com?subject=${subject}&body=${encodeURIComponent(body)}`;
   }
   box.hidden = false;
@@ -161,7 +195,7 @@ function render() {
     $('#mode').ariaLabel = ru ? 'Тёмная тема' : 'Dark theme';
     $('#mode').setAttribute('aria-pressed', String(dark));
   }
-  if ($('#preview')) $('#preview').href = $('#preview img').src = `${base}images/branches-${language}.png`;
+  if ($('#preview')) $('#preview').href = $('#preview img').src = `${base}images/branches-${language}.png?v=042`;
   $$('a[href*="guide.html"], a[data-local]').forEach((a) => {
     const url = new URL(a.href);
     url.search = new URLSearchParams({ lang: language, theme: dark ? 'dark' : 'light' });
