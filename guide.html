@@ -5,6 +5,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>LoopNotch · Continue development right where your AI agent left off</title>
+    <meta name="description" content="LoopNotch 0.4.1 offline guide: where Codex, Claude Code, OpenCode and Antigravity store local logs, how ccusage spend linking works, privacy CSP rules, and feedback.">
+    <link rel="canonical" href="https://loopnotch.github.io/guide.html">
+    <meta property="og:title" content="LoopNotch 0.4.1 Guide — Log paths, privacy and ccusage">
+    <meta property="og:url" content="https://loopnotch.github.io/guide.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://loopnotch.github.io/brand/social.png">
     <link rel="icon" href="brand/favicon.svg">
     <style>
       :root,
@@ -686,6 +692,10 @@
         white-space: nowrap;
       }
 
+      .ccusage-card {
+        margin-top: 16px;
+      }
+
       /* Privacy & Limitations */
       .two-col {
         display: grid;
@@ -788,7 +798,7 @@
         <a class="brand" href="./">
           <img width="30" height="30" alt="" src="brand/mark.svg">
           <span>LoopNotch</span>
-          <span class="version-pill">0.4.0</span>
+          <span class="version-pill">0.4.1</span>
         </a>
 
         <nav class="nav-links" aria-label="Section navigation">
@@ -847,12 +857,12 @@
           <h1 data-i18n="heroTitle">Continue development right where your AI agent left off.</h1>
           <p class="hero-sub" data-i18n="heroSubtitle">
             LoopNotch analyzes local logs from Codex, Claude Code, OpenCode, and Antigravity,
-            detects repeated errors, evaluates check freshness, and prepares safe context for your
-            next agent.
+            detects repeated errors, evaluates check freshness, optionally links local ccusage
+            session spend for Claude Code and Codex, and prepares safe context for your next agent.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/LoopNotch/loopnotch/releases/download/v0.4.0/LoopNotch.html" download="LoopNotch.html">
+            <a class="btn btn-primary" href="https://github.com/LoopNotch/loopnotch/releases/download/v0.4.1/LoopNotch.html" download="LoopNotch.html">
               <span data-i18n="downloadPrimary">Download LoopNotch.html</span>
             </a>
             <a id="releases-link" class="btn btn-secondary" href="#verify-sha256">
@@ -876,11 +886,11 @@
       <section class="section" id="demo">
         <div class="container">
           <div class="section-head">
-            <h2 data-i18n="demoTitle">Example report</h2>
+            <h2 data-i18n="demoTitle">Real-scenario preview</h2>
             <p data-i18n="demoSubtitle">
               Instead of guessing from memory after switching branches or sessions, see which checks
               passed on the current code version, which passed on another branch, and copy a
-              handoff with sensitive fields omitted by default.
+              secret-free handoff.
             </p>
           </div>
 
@@ -945,7 +955,7 @@
 
             <div class="card">
               <div class="card-title-row">
-                <h3 data-i18n="handoffCardTitle">Handoff example</h3>
+                <h3 data-i18n="handoffCardTitle">Secret-free handoff</h3>
                 <span class="meta-chip" data-i18n="handoffCardMeta">No raw logs or paths</span>
               </div>
 
@@ -1099,7 +1109,7 @@
                 Export the session JSON via CLI on macOS, Linux, or Windows:
               </p>
               <div class="path-row">
-                <code class="path-code" id="path-opencode">opencode export &lt;sessionID&gt; &gt; session.json</code>
+                <code class="path-code" id="path-opencode">opencode session export &lt;sessionID&gt; &gt; session.json</code>
                 <button type="button" class="copy-btn" data-copy-target="path-opencode" data-i18n="copyBtn">
                   Copy
                 </button>
@@ -1138,16 +1148,51 @@
               </div>
             </article>
           </div>
-        </div>
-      </section>
 
-      <section class="section" id="ccusage">
-        <div class="container">
-          <div class="section-head">
-            <h2 data-i18n="usageHeading">Optional ccusage import</h2>
-            <p data-i18n="usageBody">Export a session report from ccusage, then add it to your Claude Code or Codex logs. LoopNotch matches explicit session IDs and counts each session once.</p>
-            <a class="btn btn-secondary" id="usageLink" href="ccusage/" data-i18n="usageLink">Try the ccusage example →</a>
-          </div>
+          <article class="card agent-card ccusage-card" id="ccusage">
+            <div class="agent-head">
+              <div class="agent-id">
+                <span data-i18n="ccusageCardTitle">Optional ccusage spend import</span>
+              </div>
+              <span class="meta-chip" data-i18n="ccusageCardChip">ccusage 20.1.3 verified · Claude Code &amp; Codex</span>
+            </div>
+            <p class="agent-note" data-i18n="ccusageCardNote">
+              Free, open, and optional — LoopNotch works identically without it. OpenCode and
+              Antigravity continue regular log analysis without spend linking. Choose a free output
+              filename (&gt; creates or overwrites that file):
+            </p>
+            <div class="path-row">
+              <code class="path-code" id="path-ccusage-full">ccusage session --offline --json &gt; ccusage-session.json</code>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy-target="path-ccusage-full"
+                data-i18n="copyBtn"
+              >
+                Copy
+              </button>
+            </div>
+            <div class="path-row">
+              <code class="path-code" id="path-ccusage-nocost">ccusage session --offline --json --no-cost &gt; ccusage-tokens.json</code>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy-target="path-ccusage-nocost"
+                data-i18n="copyBtn"
+              >
+                Copy
+              </button>
+            </div>
+            <p class="agent-note" data-i18n="ccusageCardFoot">
+              Only unified session[] exports are linked (daily/monthly/blocks and focused
+              sessions[]/entries[] reports are rejected with a command hint). Exact session-ID
+              matching only — never guessed from file hashes, call IDs, or timestamps.
+            </p>
+            <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn btn-secondary" id="usageLink" href="ccusage/" data-i18n="usageLink">Open interactive ccusage example →</a>
+              <a class="btn btn-secondary" id="branchLink" href="branch-switch/" data-i18n="branchLink">Silent git switch walkthrough →</a>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -1165,8 +1210,8 @@
               <h3 data-i18n="privacyCardTitle">Local-first architecture</h3>
               <ul class="clean-list">
                 <li data-i18n="privRam">
-                  All parsing, deduplication, and handoff generation stay strictly inside browser tab
-                  RAM.
+                  All log parsing, optional ccusage matching, deduplication, and handoff generation
+                  stay strictly inside browser tab RAM; Clear wipes everything.
                 </li>
                 <li data-i18n="privCsp">
                   Built LoopNotch.html enforces connect-src 'none' and a SHA-256 Content Security
@@ -1177,8 +1222,8 @@
                   fetches.
                 </li>
                 <li data-i18n="privSafeDefaults">
-                  Handoffs omit raw commands, arguments, paths, filenames, session IDs, and error text
-                  by default.
+                  Handoffs omit spend figures, raw commands, arguments, paths, filenames, session IDs,
+                  and error text by default.
                 </li>
               </ul>
             </div>
@@ -1193,6 +1238,13 @@
                 <li data-i18n="limitUncommitted">
                   Uncommitted changes caveat: even a matching commit does not guarantee identical
                   project state if local files were modified.
+                </li>
+                <li data-i18n="limitCcusage">
+                  ccusage scope (20.1.3 synthetic-verified): per-session shared totals labeled per
+                  loaded report (never split per command, summed across cards, or claiming full
+                  history, billing charges, remaining limits, or proven savings); spend never alters
+                  error classification. Optional Pro review helper is planned only (no charges or
+                  payment forms).
                 </li>
                 <li data-i18n="limitScanner">
                   Heuristic secret scanner lowers accidental leak risk before copying, but does not
@@ -1219,8 +1271,8 @@
 
           <div class="card">
             <div class="feedback-banner" data-i18n="feedbackWarning">
-              Never attach or paste raw session logs, proprietary code, screenshots with secrets,
-              private paths, or internal branch names.
+              Never attach or paste raw session logs, raw ccusage JSON exports, proprietary code,
+              screenshots with secrets, private paths, or internal branch names.
             </div>
 
             <ol class="question-list" id="feedback-questions">
@@ -1241,6 +1293,9 @@
             <div class="feedback-actions">
               <a id="issue-feedback-link" class="btn btn-primary" href="#feedback-guide">
                 <span data-i18n="btnFeedbackTemplate">Open Feedback template</span>
+              </a>
+              <a id="email-feedback-link" class="btn btn-secondary" href="mailto:ivangutenko.dev@gmail.com?subject=LoopNotch%200.4.1%20feedback">
+                <span data-i18n="emailFeedbackBtn">Email developer</span>
               </a>
               <a id="issue-bug-link" class="btn btn-secondary" href="#feedback-guide">
                 <span data-i18n="btnBugTemplate">Open Bug report template</span>
@@ -1267,8 +1322,8 @@
 
     <footer>
       <div class="container footer-inner">
-        <span data-i18n="footerLeft">LoopNotch 0.4.0 · Guide</span>
-        <span data-i18n="footerRight">MPL 2.0</span>
+        <span data-i18n="footerLeft">LoopNotch 0.4.1 · Self-contained documentation page</span>
+        <span data-i18n="footerRight">Zero external fonts, CDNs, or analytics</span>
       </div>
     </footer>
 
@@ -1287,16 +1342,16 @@
             trustBadge: '100% local · single HTML file · no server or AI API',
             heroTitle: 'Continue development right where your AI agent left off.',
             heroSubtitle:
-              'LoopNotch analyzes local logs from Codex, Claude Code, OpenCode, and Antigravity, detects repeated errors, evaluates check freshness, and prepares safe context for your next agent.',
+              'LoopNotch analyzes local logs from Codex, Claude Code, OpenCode, and Antigravity, detects repeated errors, evaluates check freshness, optionally links local ccusage session spend for Claude Code and Codex, and prepares safe context for your next agent.',
             downloadPrimary: 'Download LoopNotch.html',
             releasesLink: 'GitHub Releases & SHA-256',
             releasesLinkHosted: 'GitHub Releases',
             shaTitle: 'SHA-256 verification (against SHA256SUMS.txt)',
             shaDesc:
               'When hosted on GitHub Releases, download LoopNotch.html and SHA256SUMS.txt together, or verify the local file directly before opening it in your browser:',
-            demoTitle: 'Example report',
+            demoTitle: 'Real-scenario preview',
             demoSubtitle:
-              'Instead of guessing from memory after switching branches or sessions, see which checks passed on the current code version, which passed on another branch, and copy a handoff with sensitive fields omitted by default.',
+              'Instead of guessing from memory after switching branches or sessions, see which checks passed on the current code version, which passed on another branch, and copy a secret-free handoff.',
             freshnessCardTitle: 'Check Freshness',
             freshnessCardMeta: '4 canonical states',
             colCheck: 'Check',
@@ -1314,7 +1369,7 @@
             freshMatches: 'Matches known code version',
             uncommittedCaveat:
               'Caveat: even a matching commit does not guarantee identical project state because uncommitted changes may exist.',
-            handoffCardTitle: 'Handoff example',
+            handoffCardTitle: 'Secret-free handoff',
             handoffCardMeta: 'No raw logs or paths',
             handoffExample:
               'Auth check failed with the same error 3 times. The subsequent passing run in Antigravity happened on a different branch. The fix is not confirmed for the branch where the error occurred. Before re-running, confirm the target branch and current code version, then re-run only Auth check if needed.',
@@ -1332,23 +1387,31 @@
             experimentalChip: 'Experimental · JSONL',
             antigravityNote:
               'Prefer transcript_full.jsonl; compact transcript.jsonl works as a fallback.',
-            privacyTitle: 'Privacy & limitations',
+            ccusageCardTitle: 'Optional ccusage spend import',
+            ccusageCardChip: 'ccusage 20.1.3 verified · Claude Code & Codex',
+            ccusageCardNote:
+              'Free, open, and optional — LoopNotch works identically without it. OpenCode and Antigravity continue regular log analysis without spend linking. Choose a free output filename (> creates or overwrites that file):',
+            ccusageCardFoot:
+              'Only unified session[] exports are linked (daily/monthly/blocks and focused sessions[]/entries[] reports are rejected with a command hint). Exact session-ID matching only — never guessed from file hashes, call IDs, or timestamps.',
+            privacyTitle: 'Privacy & honest limitations',
             privacySubtitle:
               'Built for real repositories without uploading logs or overclaiming what logs can prove.',
             privacyCardTitle: 'Local-first architecture',
             privRam:
-              'All parsing, deduplication, and handoff generation stay strictly inside browser tab RAM.',
+              'All log parsing, optional ccusage matching, deduplication, and handoff generation stay strictly inside browser tab RAM; Clear wipes everything.',
             privCsp:
               "Built LoopNotch.html enforces connect-src 'none' and a SHA-256 Content Security Policy without 'unsafe-inline'.",
             privStorage:
               'No localStorage, sessionStorage, IndexedDB, cookies, telemetry, or external font/CDN fetches.',
             privSafeDefaults:
-              'Handoffs omit raw commands, arguments, paths, filenames, session IDs, and error text by default.',
+              'Handoffs omit spend figures, raw commands, arguments, paths, filenames, session IDs, and error text by default.',
             limitsCardTitle: 'Honest limitations',
             limitShell:
               'Shell-only visibility: file edits, code reads, and non-shell tool calls are outside the report.',
             limitUncommitted:
               'Uncommitted changes caveat: even a matching commit does not guarantee identical project state if local files were modified.',
+            limitCcusage:
+              'ccusage scope (20.1.3 synthetic-verified): per-session shared totals labeled per loaded report (never split per command, summed across cards, or claiming full history, billing charges, remaining limits, or proven savings); spend never alters error classification. Optional Pro review helper is planned only (no charges or payment forms).',
             limitScanner:
               'Heuristic secret scanner lowers accidental leak risk before copying, but does not guarantee anonymity of arbitrary manual edits.',
             limitCaps: 'Per-batch caps: up to 40 files, 32 MiB per file, and 96 MiB total.',
@@ -1356,7 +1419,7 @@
             feedbackSubtitle:
               'Share what changed in your workflow using the Feedback or Bug report GitHub Issue templates.',
             feedbackWarning:
-              'Never attach or paste raw session logs, proprietary code, screenshots with secrets, private paths, or internal branch names.',
+              'Never attach or paste raw session logs, raw ccusage JSON exports, proprietary code, screenshots with secrets, private paths, or internal branch names.',
             q1: 'Which tools did you use (Codex, Claude Code, OpenCode, Antigravity) and did the files load cleanly?',
             q2: 'Did the report surface a real repeated error, cross-branch check, or helpful stop, and did the facts match your log?',
             q3: 'What next action changed after reading the report?',
@@ -1364,13 +1427,13 @@
             btnFeedbackTemplate: 'Open Feedback template',
             btnBugTemplate: 'Open Bug report template',
             copyQuestionsBtn: 'Copy 4 questions',
+            usageLink: 'Open interactive ccusage example →',
+            branchLink: 'Silent git switch walkthrough →',
+            emailFeedbackBtn: 'Email developer',
             feedbackGuide:
               'When hosted on GitHub Pages, the buttons above open the Feedback and Bug report issue forms directly. Locally via file://, copy the 4 questions or use .github/ISSUE_TEMPLATE/feedback.yml and bug_report.yml in the repository.',
-            usageHeading: 'Optional ccusage import',
-            usageBody: 'Export a session report from ccusage, then add it to your Claude Code or Codex logs. LoopNotch matches explicit session IDs and counts each session once.',
-            usageLink: 'Try the ccusage example →',
-            footerLeft: 'LoopNotch 0.4.0 · Guide',
-            footerRight: 'MPL 2.0',
+            footerLeft: 'LoopNotch 0.4.1 · Self-contained documentation page',
+            footerRight: 'Zero external fonts, CDNs, or analytics',
           },
           ru: {
             pageTitle: 'LoopNotch · Продолжайте разработку с того места, где остановился ваш ИИ-агент',
@@ -1384,16 +1447,16 @@
             trustBadge: '100% локально · один HTML-файл · без сервера и AI API',
             heroTitle: 'Продолжайте разработку с того места, где остановился ваш ИИ-агент.',
             heroSubtitle:
-              'LoopNotch анализирует локальные журналы Codex, Claude Code, OpenCode и Antigravity, находит повторяющиеся ошибки, показывает результаты проверок и подготавливает контекст для следующего агента.',
+              'LoopNotch анализирует локальные журналы Codex, Claude Code, OpenCode и Antigravity, находит повторяющиеся ошибки, показывает результаты проверок, позволяет дополнительно привязать локальный расход ccusage для Claude Code и Codex и подготавливает контекст для следующего агента.',
             downloadPrimary: 'Скачать LoopNotch.html',
             releasesLink: 'GitHub Releases и SHA-256',
             releasesLinkHosted: 'GitHub Releases',
             shaTitle: 'Проверка контрольной суммы SHA-256 (по SHA256SUMS.txt)',
             shaDesc:
               'При скачивании с GitHub Releases сверяйте LoopNotch.html с SHA256SUMS.txt или проверьте локальный файл перед открытием в браузере:',
-            demoTitle: 'Пример проверки',
+            demoTitle: 'Пример из реального сценария',
             demoSubtitle:
-              'Вместо догадок после смены ветки или сессии сразу видно, какие проверки прошли на актуальной версии кода, какие на другой ветке, и можно скопировать сводку с исключёнными по умолчанию путями и командами.',
+              'Вместо догадок после смены ветки или сессии сразу видно, какие проверки прошли на актуальной версии кода, какие на другой ветке, и можно скопировать сводку без секретов.',
             freshnessCardTitle: 'Актуальность проверок',
             freshnessCardMeta: '4 базовых состояния',
             colCheck: 'Проверка',
@@ -1411,7 +1474,7 @@
             freshMatches: 'Совпадает известная версия кода',
             uncommittedCaveat:
               'Оговорка: даже совпадение коммита не гарантирует идентичное состояние проекта, так как в рабочей копии могут быть незакоммиченные изменения.',
-            handoffCardTitle: 'Пример сводки',
+            handoffCardTitle: 'Сводка без секретов',
             handoffCardMeta: 'Без сырых логов и путей',
             handoffExample:
               'Проверка авторизации завершилась одинаковой ошибкой трижды. Последующий успешный запуск в Antigravity выполнен на другой ветке. Для ветки, на которой произошла ошибка, исправление не подтверждено. Перед повторной проверкой уточни целевую ветку и актуальное состояние кода, затем при необходимости повтори только проверку «Проверка авторизации» (команда 1).',
@@ -1429,23 +1492,31 @@
             experimentalChip: 'Экспериментально · JSONL',
             antigravityNote:
               'Предпочтительнее transcript_full.jsonl; краткий transcript.jsonl используется как запасной вариант.',
-            privacyTitle: 'Приватность и ограничения',
+            ccusageCardTitle: 'Необязательный импорт расхода из ccusage',
+            ccusageCardChip: 'Проверено на ccusage 20.1.3 · Claude Code и Codex',
+            ccusageCardNote:
+              'Бесплатно, открыто и необязательно — без этого LoopNotch работает точно так же. Обычный анализ OpenCode и Antigravity не затрагивается. Выберите свободное имя файла (> создаст или перезапишет его):',
+            ccusageCardFoot:
+              'Привязываются только единые отчёты session[] (daily/monthly/blocks и отдельные sessions[]/entries[] отклоняются с подсказкой команды). Только точное совпадение ID сессии — без догадок по fileHash, callId или времени.',
+            privacyTitle: 'Приватность и честные ограничения',
             privacySubtitle:
               'Сделано для реальных рабочих репозиториев: без загрузки логов и без преувеличения того, что журналы способны доказать.',
             privacyCardTitle: 'Локальная архитектура',
             privRam:
-              'Весь разбор, дедупликация и генерация сводок выполняются только в памяти вкладки браузера.',
+              'Весь разбор журналов, сопоставление ccusage, дедупликация и генерация сводок выполняются только в памяти вкладки браузера; «Очистить» стирает все данные.',
             privCsp:
               "Собранный LoopNotch.html задаёт connect-src 'none' и строгий SHA-256 CSP без 'unsafe-inline'.",
             privStorage:
               'Без localStorage, sessionStorage, IndexedDB, cookie, телеметрии, внешних шрифтов и CDN.',
             privSafeDefaults:
-              'Сводки по умолчанию не содержат сырых команд, аргументов, путей, имён файлов, ID сессий и текста ошибок.',
+              'Сводки по умолчанию не содержат сумм расходов, сырых команд, аргументов, путей, имён файлов, ID сессий и текста ошибок.',
             limitsCardTitle: 'Честные ограничения',
             limitShell:
               'Видимость только shell-команд: правки файлов, чтения кода и прочие вызовы инструментов в отчёт не попадают.',
             limitUncommitted:
               'Оговорка о незакоммиченных изменениях: даже при совпадении коммита локальные правки могут сделать прошлую проверку устаревшей.',
+            limitCcusage:
+              'Границы ccusage (проверено на синтетике 20.1.3): общие суммы сессий с пометкой «по загруженному отчёту» (не делятся на команды, не складываются по карточкам и не претендуют на всю историю, списания по подписке, остаток лимита или доказанную экономию); расход не меняет классификацию ошибок. Локальный Pro-помощник только в планах (без оплат и форм).',
             limitScanner:
               'Эвристический сканер секретов снижает риск утечки перед копированием, но не гарантирует анонимность произвольно отредактированного текста.',
             limitCaps: 'Ограничения на один набор: до 40 файлов, до 32 МиБ на файл и до 96 МиБ суммарно.',
@@ -1453,7 +1524,7 @@
             feedbackSubtitle:
               'Расскажите, что изменилось в работе, через шаблоны Feedback или Bug report в GitHub Issues.',
             feedbackWarning:
-              'Никогда не прикладывайте сырые журналы сессий, фрагменты рабочего кода, скриншоты с секретами, приватные пути или внутренние имена веток.',
+              'Никогда не прикладывайте сырые журналы сессий, исходные JSON-экспорты ccusage, фрагменты рабочего кода, скриншоты с секретами, приватные пути или внутренние имена веток.',
             q1: 'Какие инструменты вы использовали (Codex, Claude Code, OpenCode, Antigravity) и удалось ли загрузить файлы?',
             q2: 'Показал ли отчёт реальный повтор, проверку с другой ветки или полезную остановку, и совпали ли факты с журналом?',
             q3: 'Какое ваше следующее действие изменилось после просмотра отчёта?',
@@ -1461,13 +1532,13 @@
             btnFeedbackTemplate: 'Открыть шаблон Feedback',
             btnBugTemplate: 'Открыть шаблон Bug report',
             copyQuestionsBtn: 'Скопировать 4 вопроса',
+            usageLink: 'Открыть пример с ccusage →',
+            branchLink: 'Пример тихой смены ветки →',
+            emailFeedbackBtn: 'Написать на почту',
             feedbackGuide:
               'При публикации на GitHub Pages кнопки выше открывают формы Feedback и Bug report напрямую. Локально через file:// скопируйте 4 вопроса или используйте файлы .github/ISSUE_TEMPLATE/feedback.yml и bug_report.yml в репозитории.',
-            usageHeading: 'Дополнительный отчёт ccusage',
-            usageBody: 'Добавьте отчёт ccusage к журналам Claude Code или Codex. LoopNotch сопоставит сессии по точным идентификаторам и учтёт каждую сессию в общем итоге один раз.',
-            usageLink: 'Открыть пример с ccusage →',
-            footerLeft: 'LoopNotch 0.4.0 · Руководство',
-            footerRight: 'MPL 2.0',
+            footerLeft: 'LoopNotch 0.4.1 · Автономная страница документации',
+            footerRight: 'Без внешних шрифтов, CDN и аналитики',
           },
         };
 
@@ -1475,21 +1546,21 @@
           macos: {
             codex: '~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl',
             claude: '~/.claude/projects/<project>/*.jsonl',
-            opencode: 'opencode export <sessionID> > session.json',
+            opencode: 'opencode session export <sessionID> > session.json',
             antigravity:
               '~/.gemini/antigravity/brain/<conversation-id>/.system_generated/logs/transcript_full.jsonl',
           },
           linux: {
             codex: '~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl',
             claude: '~/.claude/projects/<project>/*.jsonl',
-            opencode: 'opencode export <sessionID> > session.json',
+            opencode: 'opencode session export <sessionID> > session.json',
             antigravity:
               '~/.gemini/antigravity/brain/<conversation-id>/.system_generated/logs/transcript_full.jsonl',
           },
           windows: {
             codex: '%USERPROFILE%\\.codex\\sessions\\YYYY\\MM\\DD\\rollout-*.jsonl',
             claude: '%USERPROFILE%\\.claude\\projects\\<project>\\*.jsonl',
-            opencode: 'opencode export <sessionID> > session.json',
+            opencode: 'opencode session export <sessionID> > session.json',
             antigravity:
               '%USERPROFILE%\\.gemini\\antigravity\\brain\\<conversation-id>\\.system_generated\\logs\\transcript_full.jsonl',
           },
@@ -1506,12 +1577,12 @@
         };
 
         var query = new URLSearchParams(location.search);
-        if (['en','ru'].includes(query.get('lang'))) state.lang = query.get('lang');
-        if (['dark','light'].includes(query.get('theme'))) state.theme = query.get('theme');
+        if (['en', 'ru'].indexOf(query.get('lang')) !== -1) state.lang = query.get('lang');
+        if (['dark', 'light'].indexOf(query.get('theme')) !== -1) state.theme = query.get('theme');
         var githubBase = 'https://github.com/LoopNotch/loopnotch';
         if (githubBase) {
           var primary = document.querySelector('a[download="LoopNotch.html"]');
-          if (primary) primary.href = githubBase + '/releases/download/v0.4.0/LoopNotch.html';
+          if (primary) primary.href = githubBase + '/releases/download/v0.4.1/LoopNotch.html';
           var relLink = document.getElementById('releases-link');
           if (relLink) {
             relLink.setAttribute('href', githubBase + '/releases');
@@ -1535,8 +1606,12 @@
         }
 
         function applyLang() {
-          document.getElementById('usageLink').href = 'ccusage/?lang='+state.lang;
-          document.querySelector('.brand').href = './?lang='+state.lang;
+          var ul = document.getElementById('usageLink');
+          if (ul) ul.href = 'ccusage/?lang=' + state.lang + (state.theme !== 'system' ? '&theme=' + state.theme : '');
+          var bl = document.getElementById('branchLink');
+          if (bl) bl.href = 'branch-switch/?lang=' + state.lang + (state.theme !== 'system' ? '&theme=' + state.theme : '');
+          var br = document.querySelector('.brand');
+          if (br) br.href = './?lang=' + state.lang + (state.theme !== 'system' ? '&theme=' + state.theme : '');
           var dict = DICT[state.lang] || DICT.en;
           document.documentElement.setAttribute('lang', state.lang);
           document.title = dict.pageTitle;

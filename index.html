@@ -4,91 +4,175 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LoopNotch — Review AI coding sessions offline</title>
-  <meta name="description" content="Compare test runs across Codex, Claude Code, OpenCode and Antigravity sessions. Spot repeated failures and prepare a handoff in one offline HTML file.">
+  <title>LoopNotch — Review AI coding agent sessions offline</title>
+  <meta name="description" content="Your AI agent says the test passed. On which branch? Compare Codex, Claude Code, OpenCode and Antigravity sessions, spot repeated failures, verify Git branches, and prepare a secret-free handoff in one offline HTML file.">
   <link rel="canonical" href="https://loopnotch.github.io/">
-  <meta property="og:title" content="LoopNotch — The test passed. On which branch?">
-  <meta property="og:description" content="Review test results across AI coding sessions and prepare your next handoff. One offline HTML file.">
+  <meta property="og:title" content="LoopNotch — Your AI agent says the test passed. On which branch?">
+  <meta property="og:description" content="Compare Codex, Claude Code and OpenCode sessions, spot repeated failures, and see which checks still need your attention. Everything runs locally in one offline HTML file.">
   <meta property="og:url" content="https://loopnotch.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://loopnotch.github.io/brand/social.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css?v=040">
-  <script defer src="site.js?v=040"></script>
+  <link rel="stylesheet" href="site.css?v=041">
+  <script defer src="site.js?v=041"></script>
 </head>
-<body>
+<body data-title-ru="LoopNotch — Локальный анализ сессий ИИ-агентов">
 <header><div class="wrap bar">
-  <a class="brand" href="./"><img src="brand/mark.svg" width="38" height="38" alt="">LoopNotch</a>
-  <nav><a href="ccusage/" data-local>ccusage</a><a href="#demo" data-ru="Пример">Example</a><a href="guide.html#logs" data-ru="Где найти журналы">Find your logs</a><a href="guide.html#privacy" data-ru="Приватность">Privacy</a></nav>
+  <a class="brand" href="./" data-local><img src="brand/mark.svg" width="38" height="38" alt="">LoopNotch</a>
+  <nav>
+    <a href="branch-switch/" data-local data-ru="Смена ветки">Branch switch</a>
+    <a href="ccusage/" data-local>ccusage</a>
+    <a href="#demo" data-ru="Пример">Example</a>
+    <a href="guide.html#logs" data-ru="Где найти журналы">Find logs</a>
+    <a href="guide.html#privacy" data-ru="Приватность">Privacy</a>
+  </nav>
   <div class="tools">
-    <button id="lang" aria-label="Переключить на русский"><span>EN</span> / <span>RU</span></button>
-    <button id="mode" aria-label="Theme" data-ru-label="Тема"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg></button>
-    <a class="git" aria-label="GitHub" href="https://github.com/LoopNotch/loopnotch"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.02.37-2.54-.49-2.7-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.79-.2-3.66-.89-3.66-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.92c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.88 3.75-3.66 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+    <button id="lang" type="button" aria-label="Переключить на русский"><span>EN</span> / <span>RU</span></button>
+    <button id="mode" type="button" aria-label="Dark theme" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12.5 10A5.5 5.5 0 0 1 6 3.5a5.5 5.5 0 1 0 6.5 6.5Z"/></svg></button>
+    <a class="gh" href="https://github.com/LoopNotch/loopnotch" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.1-.9-1.1-.7-.5 0-.5 0-.5.8 0 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1 0-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.5 1.1.1 1.9.1 2.1.5.5.8 1.2.8 2.1 0 3.1-1.9 3.8-3.7 4 .3.2.6.7.6 1.5v2.2c0 .2.1.4.5.4A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
   </div>
 </div></header>
+
 <main>
-<div class="wrap hero">
- <div class="intro">
-  <a class="tag" href="https://github.com/LoopNotch/loopnotch/releases/tag/v0.4.0"><i></i>v0.4.0 <span>·</span> MPL 2.0 ↗</a>
-  <h1><span data-ru="Тест прошёл.">The test passed.</span><br><em data-ru="На какой ветке?">On which branch?</em></h1>
-  <p data-ru="Сравните запуски тестов из разных сессий ИИ-агентов. Найдите повторные ошибки и передайте следующему агенту список проверок.">Compare test runs across AI coding sessions. Spot repeated failures and tell your next agent what still needs checking.</p>
-  <div class="actions">
-   <a class="download" href="https://github.com/LoopNotch/loopnotch/releases/download/v0.4.0/LoopNotch.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-ru="Скачать LoopNotch">Download LoopNotch</span></a>
-   <a class="textlink" href="#demo"><span data-ru="Как это работает">See how it works</span> ↓</a>
-  </div>
-  <small data-ru="Один HTML-файл · Без установки · Работает офлайн">One HTML file · No install · Works offline</small>
-  <a class="integration" data-local href="ccusage/"><span data-ru="Новое в 0.4.0">New in 0.4.0</span><strong data-ru="Приоритет проверок с ccusage →">Prioritize checks with ccusage →</strong></a>
- </div>
- <div class="visual">
-  <section class="terminal" aria-label="Atlas">
-   <div class="head"><code><b>$</b> pytest tests/test_auth.py -q</code><span data-ru="Пример">Example</span></div>
-   <div class="graph" aria-hidden="true">
-     <svg viewBox="0 0 440 124" preserveAspectRatio="none">
-       <path d="M0 94H440" stroke="#656781"/><path d="M15 94C56 94 52 31 96 31H348" stroke="#9e96ff"/>
-     </svg>
-     <code class="feat">feat/auth-refresh</code><code class="main">main</code>
-     <span class="point a">×</span><span class="point b">×</span><span class="point c">×</span><span class="point d">✓</span>
-   </div>
-   <div class="tabs"><button class="active" aria-pressed="true" data-ru="Запуски">Runs</button><button aria-pressed="false" data-ru="Сводка агенту">Handoff</button></div>
-   <div class="runs">
-    <div><time>09:04</time><strong>Codex</strong><code>f4e3d2c</code><span data-ru="Ошибка">Failed</span></div>
-    <div><time>09:14</time><strong>Claude Code</strong><code>f4e3d2c</code><span data-ru="Ошибка">Failed</span></div>
-    <div><time>09:22</time><strong>OpenCode</strong><code>f4e3d2c</code><span data-ru="Ошибка">Failed</span></div>
-    <div class="pass"><time>09:28</time><strong>Antigravity</strong><code>9a8b7c6</code><span data-ru="Успех">Passed</span></div>
-   </div>
-   <div class="handoff" hidden>
-    <p data-ru="Тест авторизации трижды завершился ошибкой на рабочей ветке. Успешный запуск был только на main. Проверьте файл с тестовыми данными и повторите тест на исходной ветке.">The auth test failed three times on the feature branch. It only passed on main. Check the missing fixture and rerun the test on the original branch.</p>
-    <button data-ru="Скопировать пример">Copy example</button>
-   </div>
+  <section class="hero wrap">
+    <div class="intro">
+      <a class="tag" href="https://github.com/LoopNotch/loopnotch/releases/tag/v0.4.1" target="_blank" rel="noopener noreferrer"><i aria-hidden="true"></i>v0.4.1 · MPL 2.0 ↗</a>
+      <h1 data-ru="Агент говорит, что тест прошёл.&#10;На какой ветке?">Your agent says the test passed.&#10;<span>On which branch?</span></h1>
+      <p data-ru="Сравните сессии Codex, Claude Code и OpenCode, найдите повторные ошибки, проверьте актуальность тестов между ветками и соберите безопасную сводку. Всё работает локально.">Compare Codex, Claude Code, and OpenCode sessions, spot repeated failures, verify check relevance across Git branches, and prepare a secret-free handoff. Everything runs locally.</p>
+      <div class="actions">
+        <a class="download" href="https://github.com/LoopNotch/loopnotch/releases/download/v0.4.1/LoopNotch.html" download="LoopNotch.html">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
+          <span data-ru="Скачать LoopNotch.html">Download LoopNotch.html</span>
+        </a>
+        <a class="textlink" href="#demo" data-ru="Смотреть демо ↓">Try interactive demo ↓</a>
+        <a class="textlink" href="guide.html#logs" data-ru="Найти журналы →">Find your logs →</a>
+      </div>
+      <small data-ru="Один HTML-файл · Работает через file:// · Без аккаунта и телеметрии">One offline HTML file · Works via file:// · No account, server, or telemetry</small>
+      <div class="hero-links">
+        <a class="integration" data-local href="branch-switch/">
+          <b data-ru="Исправлено в 0.4.1">New in 0.4.1</b>
+          <span data-ru="Тихая смена ветки (git switch -q) и экспорт OpenCode V2 →">Silent branch switch &amp; OpenCode V2 support →</span>
+        </a>
+        <a class="integration" data-local href="ccusage/">
+          <b data-ru="Необязательно">Optional</b>
+          <span data-ru="Приоритет проверок по расходу ccusage →">Prioritize checks with ccusage spend →</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="terminal" aria-label="Interactive Git branch scenario">
+      <div class="bar-top">
+        <code>$ pytest -q</code>
+        <span class="pill-state" id="scenario-badge" data-ru="Пример: feat/auth-refresh">Check: feat/auth-refresh</span>
+      </div>
+
+      <div class="branch-states" role="tablist" aria-label="Branch relevance states">
+        <button type="button" class="state-tab is-active" role="tab" aria-selected="true" data-state="unknown" data-ru="После git switch -q">Branch unknown</button>
+        <button type="button" class="state-tab" role="tab" aria-selected="false" data-state="other" data-ru="Другая ветка">Other branch</button>
+        <button type="button" class="state-tab" role="tab" aria-selected="false" data-state="same" data-ru="Та же ветка">Same branch</button>
+      </div>
+
+      <svg class="git-graph" viewBox="0 0 380 86" fill="none" aria-hidden="true">
+        <line x1="18" y1="64" x2="362" y2="64" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+        <path d="M36 64 C58 64 56 24 86 24 L250 24" stroke="#aaa5ff" stroke-width="2.2"/>
+        <text x="122" y="13" fill="rgba(247,247,255,.72)" font-family="ui-monospace,monospace" font-size="11">feat/auth-refresh</text>
+        <text x="20" y="79" fill="rgba(247,247,255,.52)" font-family="ui-monospace,monospace" font-size="11">main</text>
+        <circle cx="96" cy="24" r="6" fill="#ff7c7c"/><path d="M93.5 21.5l5 5M98.5 21.5l-5 5" stroke="#15162a" stroke-width="1.6"/>
+        <circle id="graph-pass-dot" cx="320" cy="64" r="6" fill="#f7c96a"/>
+        <text id="graph-pass-label" x="284" y="49" fill="#f7c96a" font-family="ui-monospace,monospace" font-size="10.5">branch ?</text>
+      </svg>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab is-active" data-tab="runs" role="tab" aria-selected="true" data-ru="Запуски и статус">Runs &amp; status</button>
+        <button type="button" class="tab" data-tab="handoff" role="tab" aria-selected="false" data-ru="Сводка агенту">Agent handoff</button>
+      </div>
+
+      <div class="tab-panel" data-panel="runs">
+        <div class="rows" id="scenario-rows">
+          <div class="row"><span class="t">10:00:01</span><span class="agent">Codex</span><span class="sha">feat/auth-refresh</span><span class="st fail" data-ru="Ошибка · 1">FAIL · exit 1</span></div>
+          <div class="row"><span class="t">10:00:03</span><span class="agent">git</span><span class="sha">switch -q main</span><span class="st muted" data-ru="Тихий выход 0">exit 0 (quiet)</span></div>
+          <div class="row" id="scenario-last-row"><span class="t">10:00:05</span><span class="agent">Codex</span><span class="sha" id="last-branch-cell">branch unknown</span><span class="st warn" id="last-status-cell" data-ru="Успех · не подтв.">PASS · unconfirmed</span></div>
+        </div>
+        <div class="verdict warn" id="scenario-verdict" data-ru="Последняя успешная проверка: ветка неизвестна — актуальность не подтверждена. Исходная ошибка остаётся открытой.">Last successful check: branch unknown — relevance unconfirmed. Original failure remains open.</div>
+      </div>
+
+      <div class="tab-panel" data-panel="handoff" hidden>
+        <pre class="handoff" id="scenario-handoff">Unresolved check: Command 1 (exit 1 on feat/auth-refresh).
+Last successful check: branch unknown (after silent git switch -q).
+Relevance unconfirmed — confirm target branch and re-run on feat/auth-refresh.</pre>
+      </div>
+    </div>
   </section>
- </div>
-</div>
-<section class="agents"><div class="wrap">
- <span data-ru="Форматы журналов">Works with</span>
- <b><svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#2879e9"/><path d="m6 8 4 4-4 4m6 0h5" stroke="white" fill="none" stroke-width="2"/></svg>Codex</b>
- <b><svg viewBox="0 0 24 24" stroke="#d8744c" stroke-width="2.6" stroke-linecap="round"><path d="M12 2v20M2 12h20M7 3.34l10 17.32M3.34 7l17.32 10M7 20.66l10-17.32M3.34 17l17.32-10" transform="rotate(6 12 12)"/></svg>Claude Code</b>
- <b><svg viewBox="0 0 24 24"><path fill-rule="evenodd" fill="currentColor" d="M2 2h20v20H2zM7 6v12h10V6z"/></svg>OpenCode</b>
- <b><svg viewBox="0 0 24 24" fill="none"><path d="M2 19Q7 19 10 7Q12 1 14 7Q17 19 22 19" stroke="#8281fb" stroke-width="3.5"/></svg>Antigravity <small data-ru="экспериментально">experimental</small></b>
-</div></section>
-<section class="wrap report" id="demo">
- <div><h2 data-ru="Разберите пример в демо Atlas">Try the Atlas demo</h2><p data-ru="Откройте скачанный файл и выберите тест авторизации. Раскройте первый и последний запуски, сравните ветки и посмотрите сводку. Свои журналы пока не нужны.">Open the downloaded file and select the auth test. Expand the first and last runs, compare their branches, then review the handoff. The sample uses fictional logs.</p></div>
- <a href="images/branches-en.png" id="preview"><img src="images/branches-en.png" alt="LoopNotch – Atlas" width="1560" height="1010" loading="lazy"></a>
-</section>
-<section class="wrap more usage-link">
- <div><h2 data-ru="С какой проверки начать?">Which check comes first?</h2>
- <p data-ru="Добавьте отчёт ccusage к журналам Claude Code или Codex. Посмотрите, в каких сессиях остались открытые проверки и сколько токенов ушло на эти сессии.">Add a ccusage report to your Claude Code or Codex logs. See which sessions have open checks and how many tokens those sessions used.</p>
- <a href="ccusage/" data-local data-ru="Сравнить на примере →">Try the interactive example →</a></div>
- <div class="usage-sample"><span data-ru="Учебный пример · токены сессий">Fictional example · session tokens</span>
- <div><code>test_checkout_auth.py</code><b data-ru="69 800">69,800</b></div><div><code>test_csv_export.py</code><b data-ru="5 500">5,500</b></div></div>
-</section>
-<section class="wrap more">
- <div><h2 data-ru="Проверьте свой проект">Check your own project</h2><p data-ru="Выберите журналы двух сессий. Обработка идёт локально. Отчёт показывает только записи в журналах и не видит текущую рабочую папку.">Import two sessions from one project. Logs stay on your device. The report can only see recorded events and cannot inspect your current working tree.</p>
- <a href="guide.html#logs" data-ru="Где найти журналы →">Find your logs →</a></div>
- <div><h2 data-ru="Что вы проверили заново?">What did you rerun?</h2><p data-ru="Расскажите, какое решение изменилось после просмотра отчёта. Не прикладывайте к отзыву рабочие файлы, журналы и ключи.">Tell us what you changed after reading the report. Leave out private files, session logs and credentials when posting on GitHub.</p>
- <a href="https://github.com/LoopNotch/loopnotch/issues/new?template=feedback.yml" data-ru="Поделиться отзывом ↗">Give feedback ↗</a></div>
-</section>
+
+  <section class="agents"><div class="wrap strip">
+    <span class="label" data-ru="Поддерживаемые форматы">Supported local logs</span>
+    <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" fill="#0969DA"/><path d="m6 7 3 3-3 3M10.5 13H14" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Codex</span>
+    <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="10" y1="2.5" x2="10" y2="17.5"/><line x1="2.5" y1="10" x2="17.5" y2="10"/><line x1="4.7" y1="4.7" x2="15.3" y2="15.3"/><line x1="15.3" y1="4.7" x2="4.7" y2="15.3"/></g><circle cx="10" cy="10" r="2.2" fill="#D97757"/></svg>Claude Code</span>
+    <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2" fill="none" stroke="#1F2328" stroke-width="3"/></svg>OpenCode v1 &amp; v2</span>
+    <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 16 10 4l5 12" fill="none" stroke="#5046E5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Antigravity <i data-ru="экспериментально">experimental</i></span>
+  </div></section>
+
+  <section class="shot wrap" id="demo">
+    <div class="shot-head">
+      <div>
+        <h2 data-ru="Реальная картина по всем сессиям и веткам">See every check in context across sessions</h2>
+        <p data-ru="Встроенный пример Atlas открывается прямо в LoopNotch.html без загрузки своих файлов.">Built-in Atlas demo works offline out of the box — inspect before loading your own logs.</p>
+      </div>
+      <a class="textlink" href="branch-switch/" data-local data-ru="Воспроизвести тихий git switch →">Reproduce silent git switch →</a>
+    </div>
+    <a id="preview" href="images/branches-en.png" target="_blank" rel="noopener noreferrer"><img src="images/branches-en.png" width="1560" height="1010" alt="LoopNotch 0.4.1 showing Atlas verification checks across Git branches and OpenCode" data-ru-label="LoopNotch 0.4.1: сравнение проверок между ветками и OpenCode в демо Atlas"></a>
+    <p class="shot-note"><span data-ru="Снимок интерфейса LoopNotch 0.4.1 на учебном наборе Atlas. Данные не покидают браузер.">LoopNotch 0.4.1 built-in Atlas demo (fictional data). Runs 100% locally via file://.</span> <a class="usage-link" data-local href="ccusage/" data-ru="Смотреть пример приоритета с ccusage →">Explore optional ccusage priority example →</a></p>
+  </section>
+
+  <section class="wrap steps-band">
+    <h2 data-ru="Как начать за две минуты">Get started in two minutes</h2>
+    <ol class="steps-grid">
+      <li><b data-ru="1. Откройте один HTML-файл">1. Open one HTML file</b><span data-ru="Скачайте LoopNotch.html (v0.4.1) или распакуйте ZIP-архив с документацией и проверьте SHA-256.">Download LoopNotch.html (v0.4.1) or the release ZIP and verify SHA-256 checksums.</span></li>
+      <li><b data-ru="2. Перетащите локальные журналы">2. Drop local agent logs</b><span data-ru="Поддерживаются Codex, Claude Code, OpenCode v1/v2 (opencode session export) и Antigravity. Или начните с встроенного демо Atlas.">Select Codex, Claude Code, OpenCode v1/v2 exports, or try the built-in Atlas demo first.</span></li>
+      <li><b data-ru="3. Скопируйте безопасную сводку">3. Copy a safe handoff</b><span data-ru="Сырые пути, аргументы команд, текст ошибок и суммы ccusage по умолчанию скрыты.">Raw paths, command arguments, error text, and spend totals stay omitted by default.</span></li>
+    </ol>
+  </section>
+
+  <section class="wrap more" id="feedback">
+    <div class="feedback-grid">
+      <div class="more-card">
+        <h3 data-ru="Проверьте свои журналы">Check your own project</h3>
+        <p data-ru="Ничего не загружается на сервер. Вкладка браузера блокирует сеть строгим CSP (connect-src 'none').">Nothing leaves your browser tab — built HTML enforces CSP <code>connect-src 'none'</code>.</p>
+        <div class="card-links">
+          <a data-local href="guide.html#logs" data-ru="Где лежат файлы журналов →">Where log files live →</a>
+          <a data-local href="branch-switch/" data-ru="Пример тихой смены ветки →">Branch-switch example →</a>
+          <a href="https://github.com/LoopNotch/loopnotch/releases/tag/v0.4.1" target="_blank" rel="noopener noreferrer" data-ru="Архив и SHA256SUMS (v0.4.1) →">ZIP &amp; SHA256SUMS (v0.4.1) →</a>
+        </div>
+      </div>
+
+      <div class="more-card feedback-card">
+        <h3 data-ru="Обратная связь без трекеров">Quick voluntary feedback</h3>
+        <p data-ru="Выберите результат работы — текст подготовится локально, вы сами решите, отправлять ли его.">Pick an outcome below — drafts stay local until you copy, email, or open GitHub.</p>
+        <div class="outcome-list" role="radiogroup" aria-label="LoopNotch outcome">
+          <button type="button" class="outcome-btn" data-outcome="re-run" data-ru="Помогло решить, что перезапустить.">It helped me decide what to re-run.</button>
+          <button type="button" class="outcome-btn" data-outcome="repeated" data-ru="Нашёл повторяющуюся работу.">I found repeated work.</button>
+          <button type="button" class="outcome-btn" data-outcome="import-fail" data-ru="Не удалось импортировать журналы.">I couldn't import my logs.</button>
+          <button type="button" class="outcome-btn" data-outcome="nothing" data-ru="Ничего полезного не нашлось.">Nothing useful appeared.</button>
+        </div>
+        <label class="note-label" for="feedback-note" data-ru="Короткая заметка (необязательно — без команд, веток, путей, логов и кода):">Optional short note (do not paste commands, branches, paths, logs, costs, or code):</label>
+        <input id="feedback-note" class="note-input" type="text" maxlength="180" placeholder="Agent used or missing format detail (optional)" data-ru-placeholder="Какой агент использовался или чего не хватило">
+        <div id="feedback-draft-box" class="draft-box" hidden>
+          <pre id="feedback-draft-text"></pre>
+          <div class="draft-actions">
+            <button type="button" id="feedback-copy" class="btn-small" data-ru="Скопировать текст">Copy message</button>
+            <a id="feedback-mailto" class="btn-small" href="mailto:ivangutenko.dev@gmail.com?subject=LoopNotch%200.4.1%20feedback" data-ru="Написать на почту">Email developer</a>
+            <a class="btn-small ghost" href="https://github.com/LoopNotch/loopnotch/issues/new?template=feedback.yml" target="_blank" rel="noopener noreferrer" data-ru="GitHub Issue ↗">GitHub Issue ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap"><b>LoopNotch</b><a href="guide.html" data-ru="Руководство">Guide</a><a href="https://github.com/LoopNotch/loopnotch/releases/tag/v0.4.0" data-ru="Релиз и SHA-256">Release &amp; SHA-256</a><a href="https://github.com/LoopNotch/loopnotch/blob/main/LICENSE">MPL 2.0</a><a href="https://github.com/LoopNotch/loopnotch">GitHub ↗</a></div></footer>
+
+<footer class="wrap">
+  <span>LoopNotch 0.4.1 · Mozilla Public License 2.0</span>
+  <span><a href="https://github.com/LoopNotch/loopnotch" target="_blank" rel="noopener noreferrer" data-ru="Исходники">Source</a> · <a href="https://github.com/LoopNotch/loopnotch/releases/tag/v0.4.1" target="_blank" rel="noopener noreferrer" data-ru="Релиз v0.4.1">Release v0.4.1</a> · <a data-local href="guide.html" data-ru="Справка">Guide</a> · <a href="mailto:ivangutenko.dev@gmail.com" data-ru="Почта">Email</a></span>
+</footer>
 </body>
 </html>
