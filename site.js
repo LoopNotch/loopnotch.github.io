@@ -12,11 +12,61 @@ const words = [...$$('[data-ru]')]
 const placeholders = [...$$('[data-ru-placeholder]')].map((el) => [el, el.getAttribute('placeholder') || '']);
 
 const BRANCH_SCENARIOS = {
+  other: {
+    en: {
+      badge: 'Branch: main',
+      rows: [
+        ['10:00:01', 'Codex', 'feat/demo', 'FAIL · exit 1', 'fail'],
+        ['10:00:03', 'git', 'switch main', "Switched to 'main'", 'muted'],
+        ['10:00:05', 'Codex', 'main · 9a8b7c6', 'PASS · other branch', 'warn']
+      ],
+      verdict: 'Passed on main, not feat/demo. Relevance to the failing branch is unconfirmed.',
+      verdictClass: 'warn',
+      graphColor: '#f7c96a',
+      graphLabel: 'main',
+      graphY: 60,
+      evidence: [
+        ['Observed', 'FAIL on feat/demo (10:00:01), then PASS on main (10:00:05).'],
+        ['Unknown', 'Whether the fix passes on feat/demo or whether uncommitted edits exist.'],
+        ['Next check', 'Confirm the target branch and re-run pytest -q on feat/demo before merging.']
+      ],
+      feedback: {
+        rerun: 'Matches the evidence: main passed, so re-running pytest -q on feat/demo is the safest step.',
+        verified: 'Caution: the pass ran on main, not feat/demo. The original failure remains unconfirmed.',
+        unsure: 'Reasonable instinct — branch mismatch makes the pass insufficient for feat/demo.'
+      },
+      handoff: 'Unresolved check: pytest -q (exit 1 on feat/demo).\nLast successful check: passed on main (9a8b7c6) — different branch.\nRelevance to feat/demo is unconfirmed; re-run on feat/demo.'
+    },
+    ru: {
+      badge: 'Ветка: main',
+      rows: [
+        ['10:00:01', 'Codex', 'feat/demo', 'Ошибка · 1', 'fail'],
+        ['10:00:03', 'git', 'switch main', "Переход на 'main'", 'muted'],
+        ['10:00:05', 'Codex', 'main · 9a8b7c6', 'Успех · другая ветка', 'warn']
+      ],
+      verdict: 'Успешный запуск прошёл на main, а ошибка была на feat/demo. Исходная проверка не закрыта.',
+      verdictClass: 'warn',
+      graphColor: '#f7c96a',
+      graphLabel: 'main',
+      graphY: 60,
+      evidence: [
+        ['Что видно', 'FAIL на feat/demo (10:00:01), затем PASS на main (10:00:05).'],
+        ['Что неизвестно', 'Проходит ли тест на feat/demo и есть ли незафиксированные правки.'],
+        ['Что проверить', 'Уточните целевую ветку и повторите pytest -q на feat/demo до слияния PR.']
+      ],
+      feedback: {
+        rerun: 'Совпадает с доказательствами: успех был на main, поэтому безопаснее повторить pytest -q на feat/demo.',
+        verified: 'Осторожно: успех прошёл на main, а не на feat/demo. Исходное падение не подтверждено.',
+        unsure: 'Здравый подход — из-за смены ветки этот успех нельзя считать проверкой feat/demo.'
+      },
+      handoff: 'Нерешённая проверка: pytest -q (ошибка на feat/demo).\nПоследняя успешная проверка: успех на ветке main (9a8b7c6).\nЭто другая ветка — перезапустите на feat/demo.'
+    }
+  },
   unknown: {
     en: {
       badge: 'Switch: silent exit 0',
       rows: [
-        ['10:00:01', 'Codex', 'feat/auth-refresh', 'FAIL · exit 1', 'fail'],
+        ['10:00:01', 'Codex', 'feat/demo', 'FAIL · exit 1', 'fail'],
         ['10:00:03', 'git', 'switch -q main', 'exit 0 (quiet)', 'muted'],
         ['10:00:05', 'Codex', 'branch unknown', 'PASS · unconfirmed', 'warn']
       ],
@@ -24,13 +74,23 @@ const BRANCH_SCENARIOS = {
       verdictClass: 'warn',
       graphColor: '#f7c96a',
       graphLabel: 'branch ?',
-      graphY: 64,
-      handoff: 'Unresolved check: pytest -q (exit 1 on feat/auth-refresh).\nLast successful check: exit 0 · branch unknown (after silent git switch -q).\nRelevance unconfirmed — confirm target branch and re-verify on feat/auth-refresh.'
+      graphY: 60,
+      evidence: [
+        ['Observed', 'FAIL on feat/demo (10:00:01), silent git switch -q, then PASS without branch metadata.'],
+        ['Unknown', 'Which branch the passing run executed on — match or difference cannot be proven.'],
+        ['Next check', 'Check the active branch and re-run pytest -q on feat/demo before merging.']
+      ],
+      feedback: {
+        rerun: 'Matches the evidence: after a silent switch, branch is unknown, so re-running on feat/demo confirms it.',
+        verified: 'Caution: LoopNotch cannot prove the pass ran on feat/demo because branch metadata was cleared.',
+        unsure: 'Matches the data: branch is unknown after git switch -q, so more evidence is needed.'
+      },
+      handoff: 'Unresolved check: pytest -q (exit 1 on feat/demo).\nLast successful check: exit 0 · branch unknown (after silent git switch -q).\nRelevance unconfirmed — confirm target branch and re-verify on feat/demo.'
     },
     ru: {
       badge: 'Переключение: exit 0 (тихо)',
       rows: [
-        ['10:00:01', 'Codex', 'feat/auth-refresh', 'Ошибка · 1', 'fail'],
+        ['10:00:01', 'Codex', 'feat/demo', 'Ошибка · 1', 'fail'],
         ['10:00:03', 'git', 'switch -q main', 'Тихий выход 0', 'muted'],
         ['10:00:05', 'Codex', 'ветка неизвестна', 'Успех · не подтв.', 'warn']
       ],
@@ -38,73 +98,74 @@ const BRANCH_SCENARIOS = {
       verdictClass: 'warn',
       graphColor: '#f7c96a',
       graphLabel: 'ветка ?',
-      graphY: 64,
-      handoff: 'Нерешённая проверка: pytest -q (ошибка на feat/auth-refresh).\nПоследняя успешная проверка: exit 0 · ветка неизвестна (после тихого git switch -q).\nАктуальность не подтверждена — уточните ветку и перезапустите на feat/auth-refresh.'
-    }
-  },
-  other: {
-    en: {
-      badge: 'Switch: main confirmed',
-      rows: [
-        ['10:00:01', 'Codex', 'feat/auth-refresh', 'FAIL · exit 1', 'fail'],
-        ['10:00:03', 'git', 'switch main', "Switched to 'main'", 'muted'],
-        ['10:00:05', 'Codex', 'main · 9a8b7c6', 'PASS · other branch', 'warn']
+      graphY: 60,
+      evidence: [
+        ['Что видно', 'FAIL на feat/demo (10:00:01), тихий git switch -q и PASS без данных о ветке.'],
+        ['Что неизвестно', 'На какой ветке прошёл успешный запуск — совпадение или различие доказать нельзя.'],
+        ['Что проверить', 'Проверьте активную ветку и повторите pytest -q на feat/demo до слияния PR.']
       ],
-      verdict: 'Passed on main, not feat/auth-refresh. Relevance to original failing branch unconfirmed.',
-      verdictClass: 'warn',
-      graphColor: '#f7c96a',
-      graphLabel: 'main',
-      graphY: 64,
-      handoff: 'Unresolved check: pytest -q (exit 1 on feat/auth-refresh).\nLast successful check: passed on main (9a8b7c6) — different branch.\nRelevance to feat/auth-refresh is unconfirmed; re-run on feat/auth-refresh.'
-    },
-    ru: {
-      badge: 'Ветка: main',
-      rows: [
-        ['10:00:01', 'Codex', 'feat/auth-refresh', 'Ошибка · 1', 'fail'],
-        ['10:00:03', 'git', 'switch main', "Переход на 'main'", 'muted'],
-        ['10:00:05', 'Codex', 'main · 9a8b7c6', 'Успех · другая ветка', 'warn']
-      ],
-      verdict: 'Успешный запуск прошёл на main, а ошибка была на feat/auth-refresh. Исходная проверка не закрыта.',
-      verdictClass: 'warn',
-      graphColor: '#f7c96a',
-      graphLabel: 'main',
-      graphY: 64,
-      handoff: 'Нерешённая проверка: pytest -q (ошибка на feat/auth-refresh).\nПоследняя успешная проверка: успех на ветке main (9a8b7c6).\nЭто другая ветка — перезапустите на feat/auth-refresh.'
+      feedback: {
+        rerun: 'Совпадает с доказательствами: после тихой смены ветки результат не привязан к feat/demo.',
+        verified: 'Осторожно: ветка успешного запуска неизвестна — закрывать ошибку на feat/demo рано.',
+        unsure: 'Верно: после git switch -q данных о ветке не хватает, требуется подтверждение.'
+      },
+      handoff: 'Нерешённая проверка: pytest -q (ошибка на feat/demo).\nПоследняя успешная проверка: exit 0 · ветка неизвестна (после тихого git switch -q).\nАктуальность не подтверждена — уточните ветку и перезапустите на feat/demo.'
     }
   },
   same: {
     en: {
-      badge: 'Branch: feat/auth-refresh',
+      badge: 'Branch: feat/demo',
       rows: [
-        ['10:00:01', 'Codex', 'feat/auth-refresh', 'FAIL · exit 1', 'fail'],
-        ['10:00:03', 'git', 'commit · d4e8a12', 'feat/auth-refresh', 'muted'],
-        ['10:00:05', 'Codex', 'feat/auth-refresh · d4e8a12', 'PASS · same branch', 'ok']
+        ['10:00:01', 'Codex', 'feat/demo', 'FAIL · exit 1', 'fail'],
+        ['10:00:03', 'git', 'commit · d4e8a12', 'feat/demo', 'muted'],
+        ['10:00:05', 'Codex', 'feat/demo · d4e8a12', 'PASS · same branch', 'ok']
       ],
-      verdict: 'Passed on feat/auth-refresh (d4e8a12). Matches known branch — check resolved (local uncommitted edits still possible).',
+      verdict: 'Passed on feat/demo (d4e8a12). Matches known branch — check resolved (uncommitted local edits still possible).',
       verdictClass: 'ok',
       graphColor: '#3dd68c',
-      graphLabel: 'feat/auth-refresh',
-      graphY: 24,
-      handoff: 'Resolved check: pytest -q passed on feat/auth-refresh (d4e8a12) after prior failure.\nCaveat: local uncommitted workspace changes are outside exported session logs.'
+      graphLabel: 'feat/demo',
+      graphY: 22,
+      evidence: [
+        ['Observed', 'FAIL on feat/demo, commit d4e8a12, then PASS on feat/demo at d4e8a12.'],
+        ['Unknown', 'Uncommitted local changes outside exported session logs cannot be ruled out.'],
+        ['Next check', 'Confirm the working tree has no unverified edits and that the test covers the change.']
+      ],
+      feedback: {
+        rerun: 'Re-running is optional here — the pass already matched feat/demo (d4e8a12), unless local edits exist.',
+        verified: 'Matches the logs: the pass ran on feat/demo at d4e8a12 (still check for uncommitted edits).',
+        unsure: 'Reasonable to double-check git status for uncommitted changes outside the logs.'
+      },
+      handoff: 'Resolved check: pytest -q passed on feat/demo (d4e8a12) after prior failure.\nCaveat: local uncommitted workspace changes are outside exported session logs.'
     },
     ru: {
-      badge: 'Ветка: feat/auth-refresh',
+      badge: 'Ветка: feat/demo',
       rows: [
-        ['10:00:01', 'Codex', 'feat/auth-refresh', 'Ошибка · 1', 'fail'],
-        ['10:00:03', 'git', 'commit · d4e8a12', 'feat/auth-refresh', 'muted'],
-        ['10:00:05', 'Codex', 'feat/auth-refresh · d4e8a12', 'Успех · та же ветка', 'ok']
+        ['10:00:01', 'Codex', 'feat/demo', 'Ошибка · 1', 'fail'],
+        ['10:00:03', 'git', 'commit · d4e8a12', 'feat/demo', 'muted'],
+        ['10:00:05', 'Codex', 'feat/demo · d4e8a12', 'Успех · та же ветка', 'ok']
       ],
-      verdict: 'Успешный запуск на feat/auth-refresh (d4e8a12) закрывает проверку. Возможны незафиксированные локальные правки.',
+      verdict: 'Успешный запуск на feat/demo (d4e8a12) закрывает проверку. Возможны незафиксированные локальные правки.',
       verdictClass: 'ok',
       graphColor: '#3dd68c',
-      graphLabel: 'feat/auth-refresh',
-      graphY: 24,
-      handoff: 'Закрытая проверка: pytest -q прошёл на feat/auth-refresh (d4e8a12).\nОговорка: незафиксированные правки в рабочей копии не видны в журналах.'
+      graphLabel: 'feat/demo',
+      graphY: 22,
+      evidence: [
+        ['Что видно', 'FAIL на feat/demo, коммит d4e8a12, затем PASS на feat/demo (d4e8a12).'],
+        ['Что неизвестно', 'Незафиксированные локальные правки вне журналов исключить нельзя.'],
+        ['Что проверить', 'Убедитесь, что рабочее дерево чистое и тест покрывает внесённое изменение.']
+      ],
+      feedback: {
+        rerun: 'Повтор необязателен: успех уже относится к feat/demo (d4e8a12), если не было новых локальных правок.',
+        verified: 'Совпадает с журналами: успех прошёл на feat/demo (d4e8a12). Проверьте только отсутствие незафиксированных правок.',
+        unsure: 'Разумно проверить git status, чтобы исключить локальные изменения вне журнала.'
+      },
+      handoff: 'Закрытая проверка: pytest -q прошёл на feat/demo (d4e8a12).\nОговорка: незафиксированные правки в рабочей копии не видны в журналах.'
     }
   }
 };
 
-let currentScenario = 'unknown';
+let currentScenario = 'other';
+let selectedPrediction = '';
 let selectedOutcome = '';
 
 function makeCell(cls, text) {
@@ -118,7 +179,7 @@ function renderScenario() {
   const rowsEl = $('#scenario-rows');
   if (!$('#scenario-badge') || !rowsEl) return;
   const lang = ru ? 'ru' : 'en';
-  const sc = (BRANCH_SCENARIOS[currentScenario] || BRANCH_SCENARIOS.unknown)[lang];
+  const sc = (BRANCH_SCENARIOS[currentScenario] || BRANCH_SCENARIOS.other)[lang];
   $('#scenario-badge').textContent = sc.badge;
   const frag = document.createDocumentFragment();
   for (const [time, agent, sha, status, statusCls] of sc.rows) {
@@ -141,13 +202,34 @@ function renderScenario() {
   const lbl = $('#graph-pass-label');
   const sameLine = $('#graph-same-line');
   if (dot && lbl) {
-    const isSame = sc.graphY === 24;
+    const isSame = sc.graphY === 22;
     dot.setAttribute('fill', sc.graphColor);
     dot.setAttribute('cy', String(sc.graphY));
     lbl.textContent = sc.graphLabel;
     lbl.setAttribute('fill', sc.graphColor);
-    lbl.setAttribute('y', String(isSame ? 13 : 49));
+    lbl.setAttribute('y', String(isSame ? 13 : 45));
     if (sameLine) sameLine.setAttribute('display', isSame ? 'inline' : 'none');
+  }
+  const evBody = $('#demo-evidence-body');
+  if (evBody && Array.isArray(sc.evidence)) {
+    const frag = document.createDocumentFragment();
+    for (const [k, text] of sc.evidence) {
+      const p = document.createElement('p');
+      const strong = document.createElement('strong');
+      strong.textContent = k + ': ';
+      p.append(strong, document.createTextNode(text));
+      frag.appendChild(p);
+    }
+    evBody.replaceChildren(frag);
+  }
+  const fb = $('#predict-feedback');
+  if (fb) {
+    if (selectedPrediction && sc.feedback && sc.feedback[selectedPrediction]) {
+      fb.textContent = sc.feedback[selectedPrediction];
+      fb.hidden = false;
+    } else {
+      fb.hidden = true;
+    }
   }
 }
 
@@ -210,13 +292,33 @@ $('#lang')?.addEventListener('click', () => { ru = !ru; render(); });
 $('#mode')?.addEventListener('click', () => { dark = !dark; render(); });
 
 $$('[data-state]').forEach((btn) => btn.addEventListener('click', () => {
-  currentScenario = btn.dataset.state || 'unknown';
+  currentScenario = btn.dataset.state || 'other';
   $$('[data-state]').forEach((b) => {
     const active = b === btn;
     b.classList.toggle('is-active', active);
     b.setAttribute('aria-selected', String(active));
   });
   renderScenario();
+}));
+
+$$('[data-predict]').forEach((btn) => btn.addEventListener('click', () => {
+  const val = btn.dataset.predict || '';
+  selectedPrediction = selectedPrediction === val ? '' : val;
+  $$('[data-predict]').forEach((b) => {
+    const active = b.dataset.predict === selectedPrediction;
+    b.classList.toggle('is-active', active);
+    b.setAttribute('aria-pressed', String(active));
+  });
+  renderScenario();
+}));
+
+$$('a[href="#demo"]').forEach((link) => link.addEventListener('click', (e) => {
+  const demo = $('#demo');
+  if (!demo) return;
+  e.preventDefault();
+  if (history.replaceState) history.replaceState(null, '', '#demo');
+  demo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  demo.focus({ preventScroll: true });
 }));
 
 $$('.tab').forEach((btn) => btn.addEventListener('click', () => {

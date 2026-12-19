@@ -4,26 +4,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LoopNotch — Review AI coding agent sessions offline</title>
-  <meta name="description" content="Your AI agent says the test passed. On which branch? Compare Codex, Claude Code, OpenCode and Antigravity sessions, spot repeated failures, verify Git branches, and prepare a secret-free handoff in one offline HTML file.">
+  <title>LoopNotch — What did your coding agent actually verify?</title>
+  <meta name="description" content="What did your coding agent actually verify? Compare Codex, Claude Code, OpenCode and Antigravity sessions, spot repeated failures, verify Git branches, and prepare a secret-free handoff in one offline HTML file.">
   <link rel="canonical" href="https://loopnotch.github.io/">
-  <meta property="og:title" content="LoopNotch — Your AI agent says the test passed. On which branch?">
+  <meta property="og:title" content="LoopNotch — What did your coding agent actually verify?">
   <meta property="og:description" content="Compare Codex, Claude Code and OpenCode sessions, spot repeated failures, and see which checks still need your attention. Everything runs locally in one offline HTML file.">
   <meta property="og:url" content="https://loopnotch.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://loopnotch.github.io/brand/social.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css?v=042">
-  <script defer src="site.js?v=042"></script>
+  <link rel="stylesheet" href="site.css?v=042-demo1">
+  <script defer src="site.js?v=042-demo1"></script>
 </head>
-<body data-title-ru="LoopNotch — Локальный анализ сессий ИИ-агентов">
+<body data-title-ru="LoopNotch — Что ваш ИИ-агент действительно проверил?">
 <header><div class="wrap bar">
   <a class="brand" href="./" data-local><img src="brand/mark.svg" width="38" height="38" alt="">LoopNotch</a>
   <nav>
     <a href="branch-switch/" data-local data-ru="Смена ветки">Branch switch</a>
     <a href="ccusage/" data-local>ccusage</a>
     <a href="#demo" data-ru="Пример">Example</a>
+    <a href="#screenshot" data-ru="Скриншот">Screenshot</a>
     <a href="guide.html#logs" data-ru="Где найти журналы">Find logs</a>
     <a href="guide.html#privacy" data-ru="Приватность">Privacy</a>
   </nav>
@@ -38,20 +39,20 @@
   <section class="hero wrap">
     <div class="intro">
       <a class="tag" href="https://github.com/LoopNotch/loopnotch/releases/tag/v0.4.2" target="_blank" rel="noopener noreferrer"><i aria-hidden="true"></i>v0.4.2 · MPL 2.0 ↗</a>
-      <h1 data-ru="Агент говорит, что тест прошёл.&#10;На какой ветке?">Your agent says the test passed.&#10;<span>On which branch?</span></h1>
-      <p data-ru="Сравните сессии Codex, Claude Code и OpenCode, найдите повторные ошибки, проверьте актуальность тестов между ветками и соберите безопасную сводку. Всё работает локально.">Compare Codex, Claude Code, and OpenCode sessions, spot repeated failures, verify check relevance across Git branches, and prepare a secret-free handoff. Everything runs locally.</p>
+      <h1><span class="h1-lead" data-ru="Что ваш ИИ-агент">What did your coding agent</span><br><span class="h1-accent" data-ru="действительно проверил?">actually verify?</span></h1>
+      <p data-ru="Тест упал на feat/demo, а потом прошёл на main. Сравните сессии Codex, Claude Code и OpenCode, найдите повторные ошибки и соберите безопасную сводку. Всё работает локально в одном HTML-файле.">A test failed on feat/demo and later passed on main. Compare Codex, Claude Code, and OpenCode sessions, spot repeated failures, and prepare a secret-free handoff in one offline HTML file.</p>
       <div class="actions">
         <a class="download" href="https://github.com/LoopNotch/loopnotch/releases/download/v0.4.2/LoopNotch.html" download="LoopNotch.html">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
           <span data-ru="Скачать LoopNotch.html">Download LoopNotch.html</span>
         </a>
-        <a class="textlink" href="#demo" data-ru="Смотреть демо ↓">Try interactive demo ↓</a>
+        <a class="textlink" href="#demo" data-ru="Интерактивный пример ↓">Try interactive demo ↓</a>
         <a class="textlink" href="guide.html#logs" data-ru="Найти журналы →">Find your logs →</a>
       </div>
-      <small data-ru="Один HTML-файл · Работает через file:// · Без аккаунта и телеметрии">One offline HTML file · Works via file:// · No account, server, or telemetry</small>
+      <small data-ru="Один HTML-файл · Работает через file:// · На сайт журналы не загружаются">One offline HTML file · Works via file:// · Do not upload real logs to this site</small>
       <div class="hero-links">
         <a class="integration" data-local href="branch-switch/#compound">
-          <b data-ru="Исправлено в 0.4.2">New in 0.4.2</b>
+          <b data-ru="В 0.4.2">New in 0.4.2</b>
           <span data-ru="Смена ветки внутри составной команды →">Branch switches inside command chains →</span>
         </a>
         <a class="integration" data-local href="ccusage/">
@@ -61,47 +62,70 @@
       </div>
     </div>
 
-    <div class="terminal" aria-label="Interactive Git branch scenario">
+    <div class="terminal" id="demo" tabindex="-1" aria-label="Interactive Git branch scenario">
       <div class="bar-top">
         <code>$ pytest -q</code>
-        <span class="pill-state" id="scenario-badge" data-ru="Переключение: exit 0 (тихо)">Switch: silent exit 0</span>
+        <span class="fictional-pill" data-ru="Вымышленный пример">Fictional example</span>
+        <span class="pill-state" id="scenario-badge" data-ru="Ветка: main">Branch: main</span>
       </div>
 
       <div class="branch-states" role="tablist" aria-label="Branch relevance states">
-        <button type="button" class="state-tab is-active" role="tab" aria-selected="true" data-state="unknown" data-ru="После git switch -q">Branch unknown</button>
-        <button type="button" class="state-tab" role="tab" aria-selected="false" data-state="other" data-ru="Другая ветка">Other branch</button>
-        <button type="button" class="state-tab" role="tab" aria-selected="false" data-state="same" data-ru="Та же ветка">Same branch</button>
+        <button type="button" class="state-tab is-active" role="tab" aria-selected="true" data-state="other" data-ru="Другая ветка (main)">Other branch (main)</button>
+        <button type="button" class="state-tab" role="tab" aria-selected="false" data-state="unknown" data-ru="Ветка неизвестна">Branch unknown</button>
+        <button type="button" class="state-tab" role="tab" aria-selected="false" data-state="same" data-ru="Та же ветка (feat/demo)">Same branch (feat/demo)</button>
       </div>
 
-      <svg class="git-graph" viewBox="0 0 380 86" fill="none" aria-hidden="true">
-        <line x1="18" y1="64" x2="362" y2="64" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
-        <path d="M36 64 C58 64 56 24 86 24 L250 24" stroke="#aaa5ff" stroke-width="2.2"/>
-        <line id="graph-same-line" x1="250" y1="24" x2="320" y2="24" stroke="#aaa5ff" stroke-width="2.2" display="none"/>
-        <text x="122" y="13" fill="rgba(247,247,255,.72)" font-family="ui-monospace,monospace" font-size="11">feat/auth-refresh</text>
-        <text x="20" y="79" fill="rgba(247,247,255,.52)" font-family="ui-monospace,monospace" font-size="11">main</text>
-        <circle cx="96" cy="24" r="6" fill="#ff7c7c"/><path d="M93.5 21.5l5 5M98.5 21.5l-5 5" stroke="#15162a" stroke-width="1.6"/>
-        <circle id="graph-pass-dot" cx="320" cy="64" r="6" fill="#f7c96a"/>
-        <text id="graph-pass-label" x="356" y="49" text-anchor="end" fill="#f7c96a" font-family="ui-monospace,monospace" font-size="10.5">branch ?</text>
+      <svg class="git-graph" viewBox="0 0 380 82" fill="none" aria-hidden="true">
+        <line x1="18" y1="60" x2="362" y2="60" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+        <path d="M36 60 C58 60 56 22 86 22 L250 22" stroke="#aaa5ff" stroke-width="2.2"/>
+        <line id="graph-same-line" x1="250" y1="22" x2="320" y2="22" stroke="#aaa5ff" stroke-width="2.2" display="none"/>
+        <text x="122" y="13" fill="rgba(247,247,255,.76)" font-family="ui-monospace,monospace" font-size="11">feat/demo</text>
+        <text x="20" y="75" fill="rgba(247,247,255,.56)" font-family="ui-monospace,monospace" font-size="11">main</text>
+        <circle cx="96" cy="22" r="6" fill="#ff7c7c"/><path d="M93.5 19.5l5 5M98.5 19.5l-5 5" stroke="#15162a" stroke-width="1.6"/>
+        <circle id="graph-pass-dot" cx="320" cy="60" r="6" fill="#f7c96a"/>
+        <text id="graph-pass-label" x="356" y="45" text-anchor="end" fill="#f7c96a" font-family="ui-monospace,monospace" font-size="10.5">main</text>
       </svg>
 
+      <div class="predict-box">
+        <span class="predict-label" data-ru="Ваше решение перед PR (пример):">Your call before merging (optional):</span>
+        <div class="predict-btns" role="group" aria-label="Decision check">
+          <button type="button" class="predict-btn" data-predict="rerun" aria-pressed="false" data-ru="Повторить">Re-run</button>
+          <button type="button" class="predict-btn" data-predict="verified" aria-pressed="false" data-ru="Считать проверенным">Treat as verified</button>
+          <button type="button" class="predict-btn" data-predict="unsure" aria-pressed="false" data-ru="Неясно">Unsure</button>
+        </div>
+        <p class="predict-feedback" id="predict-feedback" hidden aria-live="polite"></p>
+      </div>
+
       <div class="tabs" role="tablist">
-        <button type="button" class="tab is-active" data-tab="runs" role="tab" aria-selected="true" data-ru="Запуски и статус">Runs &amp; status</button>
+        <button type="button" class="tab is-active" data-tab="runs" role="tab" aria-selected="true" data-ru="Запуски и вывод">Runs &amp; verdict</button>
         <button type="button" class="tab" data-tab="handoff" role="tab" aria-selected="false" data-ru="Сводка агенту">Agent handoff</button>
       </div>
 
       <div class="tab-panel" data-panel="runs">
         <div class="rows" id="scenario-rows">
-          <div class="row"><span class="t">10:00:01</span><span class="agent">Codex</span><span class="sha">feat/auth-refresh</span><span class="st fail" data-ru="Ошибка · 1">FAIL · exit 1</span></div>
-          <div class="row"><span class="t">10:00:03</span><span class="agent">git</span><span class="sha">switch -q main</span><span class="st muted" data-ru="Тихий выход 0">exit 0 (quiet)</span></div>
-          <div class="row"><span class="t">10:00:05</span><span class="agent">Codex</span><span class="sha" data-ru="ветка неизвестна">branch unknown</span><span class="st warn" data-ru="Успех · не подтв.">PASS · unconfirmed</span></div>
+          <div class="row"><span class="t">10:00:01</span><span class="agent">Codex</span><span class="sha">feat/demo</span><span class="st fail" data-ru="Ошибка · 1">FAIL · exit 1</span></div>
+          <div class="row"><span class="t">10:00:03</span><span class="agent">git</span><span class="sha">switch main</span><span class="st muted" data-ru="Переход на 'main'">Switched to 'main'</span></div>
+          <div class="row"><span class="t">10:00:05</span><span class="agent">Codex</span><span class="sha">main · 9a8b7c6</span><span class="st warn" data-ru="Успех · другая ветка">PASS · other branch</span></div>
         </div>
-        <div class="verdict warn" id="scenario-verdict" data-ru="Последняя успешная проверка: ветка неизвестна — актуальность не подтверждена. Исходная ошибка остаётся открытой.">Last successful check: branch unknown — relevance unconfirmed. Original failure remains open.</div>
+        <div class="verdict warn" id="scenario-verdict" data-ru="Успешный запуск прошёл на main, а ошибка была на feat/demo. Исходная проверка не закрыта.">Passed on main, not feat/demo. Relevance to original failing branch unconfirmed.</div>
+        <details class="demo-evidence" id="demo-evidence">
+          <summary data-ru="Раскрыть основание и рекомендацию">Show evidence &amp; recommendation</summary>
+          <div class="demo-evidence-body" id="demo-evidence-body"></div>
+        </details>
       </div>
 
       <div class="tab-panel" data-panel="handoff" hidden>
-        <pre class="handoff" id="scenario-handoff">Unresolved check: pytest -q (exit 1 on feat/auth-refresh).
-Last successful check: exit 0 · branch unknown (after silent git switch -q).
-Relevance unconfirmed — confirm target branch and re-verify on feat/auth-refresh.</pre>
+        <pre class="handoff" id="scenario-handoff">Unresolved check: pytest -q (exit 1 on feat/demo).
+Last successful check: passed on main (9a8b7c6) — different branch.
+Relevance to feat/demo is unconfirmed; re-run on feat/demo.</pre>
+      </div>
+
+      <div class="demo-footer">
+        <span data-ru="Хотите проверить свой проект? Откройте HTML локально — на сайт журналы не загружаются.">Ready to check your own logs? Open the HTML locally — never upload logs here.</span>
+        <div class="demo-footer-links">
+          <a href="https://github.com/LoopNotch/loopnotch/releases/download/v0.4.2/LoopNotch.html" download="LoopNotch.html" data-ru="Открыть LoopNotch.html (v0.4.2)">Get LoopNotch.html (v0.4.2)</a>
+          <a data-local href="guide.html#logs" data-ru="Где лежат журналы →">Find your logs →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -114,7 +138,7 @@ Relevance unconfirmed — confirm target branch and re-verify on feat/auth-refre
     <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 16 10 4l5 12" fill="none" stroke="#5046E5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Antigravity <i data-ru="экспериментально">experimental</i></span>
   </div></section>
 
-  <section class="shot wrap" id="demo">
+  <section class="shot wrap" id="screenshot">
     <div class="shot-head">
       <div>
         <h2 data-ru="Реальная картина по всем сессиям и веткам">See every check in context across sessions</h2>
