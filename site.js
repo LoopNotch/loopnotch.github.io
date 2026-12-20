@@ -233,6 +233,7 @@ function renderScenario() {
   }
 }
 
+$('#feedback-source')?.addEventListener('change', renderFeedback);
 function renderFeedback() {
   const box = $('#feedback-draft-box');
   if (!box) return;
@@ -244,7 +245,8 @@ function renderFeedback() {
   const outcomeText = activeBtn ? activeBtn.textContent.trim() : selectedOutcome;
   const note = ($('#feedback-note')?.value || '').trim();
   const lines = [
-    'LoopNotch 0.5.0 feedback',
+    'LoopNotch 0.6.0 feedback',
+    'Source: ' + $('#feedback-source').value,
     'Result: ' + outcomeText,
     ...(note ? ['Note: ' + note] : [])
   ];
@@ -252,11 +254,58 @@ function renderFeedback() {
   $('#feedback-draft-text').textContent = body;
   const mailto = $('#feedback-mailto');
   if (mailto) {
-    const subject = encodeURIComponent('LoopNotch 0.5.0 feedback');
+    const subject = encodeURIComponent('LoopNotch 0.6.0 feedback');
     mailto.href = `mailto:ivangutenko.dev@gmail.com?subject=${subject}&body=${encodeURIComponent(body)}`;
   }
   box.hidden = false;
 }
+
+// The engine only receives two booleans. This page never reads user files.
+function renderChecks() {
+  const panel = $('#checks');
+  if (!panel) return;
+  const verdict = $('#check-verdict');
+  if (typeof CheckDemo === 'undefined') {
+    verdict.textContent = ru ? 'Не удалось загрузить движок. Откройте пример 05 из ZIP в приложении.' : 'Engine unavailable. Try example 05 from the ZIP in the app.';
+    panel.querySelectorAll('button').forEach(button => { button.disabled = true; });
+    return;
+  }
+  const sample = CheckDemo.run($('[data-dir="app"]').ariaPressed === 'true',
+    $('[data-cmd="direct"]').ariaPressed === 'true');
+  const previous = sample.status === 'ok' && sample.lastLinked === 'a';
+  verdict.textContent = previous
+    ? (ru ? 'Подтверждён только успех в 10:00' : 'Only the 10:00 pass is confirmed')
+    : (ru ? 'Подтверждена ошибка в ' : 'Confirmed failure at ') + (sample.lastLinked === 'c' ? '10:02' : '10:01');
+  panel.classList.toggle('has-failure', !previous);
+  const mismatch = sample.mismatch
+    ? (ru ? 'В 10:01 папки запроса и ответа различаются.' : 'At 10:01 the request and reply folders differ.')
+    : (ru ? 'В 10:01 запрос и ответ с ошибкой относятся к /app.' : 'At 10:01 the error matches the request in /app.');
+  const outcome = sample.hint
+    ? (ru ? 'В 10:02 переход в ui мог завершиться ошибкой ещё до запуска теста.' : 'At 10:02 cd could have failed before the test started.')
+    : (ru ? 'В 10:02 код 1 относится прямо к npm test.' : 'At 10:02 exit 1 belongs to npm test itself.');
+  $('#check-evidence').textContent = mismatch + ' ' + outcome;
+  $('#check-next').textContent = sample.hint
+    ? (ru ? 'Проверьте папку ui и запустите npm test отдельно.' : 'Check the ui folder and run npm test separately.')
+    : (ru ? 'Проверьте вывод npm test в /app перед повторным запуском.' : 'Read the npm test output in /app before rerunning.');
+  $('#sample').href = 'data:application/x-ndjson;charset=utf-8,' + encodeURIComponent(sample.text);
+  $('#restart').disabled = previous;
+}
+
+function choose(group, chosen) {
+  $$(group).forEach(button => button.setAttribute('aria-pressed', String(button === chosen)));
+}
+for (const group of ['[data-dir]', '[data-cmd]']) {
+  $$(group).forEach(button => button.addEventListener('click', () => {
+    choose(group, button);
+    renderChecks();
+  }));
+}
+$('#restart')?.addEventListener('click', () => {
+  choose('[data-dir]', $('[data-dir="other"]'));
+  choose('[data-cmd]', $('[data-cmd="compound"]'));
+  renderChecks();
+  $('[data-dir="other"]').focus({ preventScroll: true });
+});
 
 function render() {
   const language = ru ? 'ru' : 'en';
@@ -279,13 +328,14 @@ function render() {
   }
   const study = $('#field-study');
   if (study) study.href = ru ? 'research/agent-checks/ru/' : 'research/agent-checks/';
-  if ($('#preview')) $('#preview').href = $('#preview img').src = `${base}images/branches-${language}.png?v=050`;
+  if ($('#preview')) $('#preview').href = $('#preview img').src = `${base}images/branches-${language}.png?v=060`;
   $$('a[href*="guide.html"], a[data-local]').forEach((a) => {
     const url = new URL(a.href);
     url.search = new URLSearchParams({ lang: language, theme: dark ? 'dark' : 'light' });
     a.href = url.href;
   });
   renderScenario();
+  renderChecks();
   renderFeedback();
 }
 

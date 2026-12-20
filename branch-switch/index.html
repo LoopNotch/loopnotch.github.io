@@ -5,17 +5,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LoopNotch — Reproducible silent git switch example</title>
-  <meta name="description" content="Reproduce how LoopNotch 0.5.0 detects a silent git switch -q main between failing and passing tests across Codex and Claude Code sessions without falsely closing the original check.">
+  <meta name="description" content="Reproduce how LoopNotch 0.6.0 detects a silent git switch -q main between failing and passing tests across Codex and Claude Code sessions without falsely closing the original check.">
   <link rel="canonical" href="https://loopnotch.github.io/branch-switch/">
   <meta property="og:title" content="LoopNotch — Silent git switch test verification walkthrough">
-  <meta property="og:description" content="Why a passing pytest after git switch -q main does not verify the original failure on feat/auth-refresh — and how LoopNotch 0.5.0 handles it locally.">
+  <meta property="og:description" content="Why a passing pytest after git switch -q main does not verify the original failure on feat/auth-refresh — and how LoopNotch 0.6.0 handles it locally.">
   <meta property="og:url" content="https://loopnotch.github.io/branch-switch/">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://loopnotch.github.io/brand/social.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../site.css?v=050-1">
-  <script defer src="../site.js?v=050-1"></script>
+  <link rel="stylesheet" href="../site.css?v=060-1">
+  <script defer src="../site.js?v=060-1"></script>
 </head>
 <body data-root="../" data-title-ru="LoopNotch — Пример тихой смены ветки git switch -q">
 <header><div class="wrap bar">
@@ -34,14 +34,14 @@
 </div></header>
 
 <main class="wrap doc-hero">
-  <a class="tag" href="https://github.com/LoopNotch/loopnotch/releases/tag/v0.5.0" target="_blank" rel="noopener noreferrer"><i aria-hidden="true"></i>LoopNotch v0.5.0 · Synthetic case</a>
+  <a class="tag" href="https://github.com/LoopNotch/loopnotch/releases/tag/v0.6.0" target="_blank" rel="noopener noreferrer"><i aria-hidden="true"></i>LoopNotch v0.6.0 · Synthetic case</a>
   <h1 data-ru="Почему успешный тест после тихого git switch не подтверждает исправление">Why a passing test after <span>git switch -q</span> may not verify the fix</h1>
-  <p style="max-width:64ch;color:var(--muted)" data-ru="Если агент переключил ветку тихой командой без вывода новой ветки (например, git switch -q main), следующий запуск pytest -q может пройти на другой ветке. LoopNotch 0.5.0 сбрасывает ветку до «неизвестна» и не закрывает исходную ошибку.">When an AI coding agent switches branches with a quiet command that prints no branch name (for example <code>git switch -q main</code>), a subsequent <code>pytest -q</code> can pass while testing another branch. LoopNotch 0.5.0 resets tracked branch state to unknown and keeps the original failure open.</p>
+  <p style="max-width:64ch;color:var(--muted)" data-ru="Если агент переключил ветку тихой командой без вывода новой ветки (например, git switch -q main), следующий запуск pytest -q может пройти на другой ветке. LoopNotch 0.6.0 сбрасывает ветку до «неизвестна» и не закрывает исходную ошибку.">When an AI coding agent switches branches with a quiet command that prints no branch name (for example <code>git switch -q main</code>), a subsequent <code>pytest -q</code> can pass while testing another branch. LoopNotch 0.6.0 resets tracked branch state to unknown and keeps the original failure open.</p>
 
   <div class="actions" style="margin-top:20px">
-    <a class="download" href="https://github.com/LoopNotch/loopnotch/releases/download/v0.5.0/LoopNotch.html" download="LoopNotch.html">
+    <a class="download" href="https://github.com/LoopNotch/loopnotch/releases/download/v0.6.0/LoopNotch.html" download="LoopNotch.html">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-      <span data-ru="Скачать LoopNotch.html (v0.5.0)">Download LoopNotch.html (v0.5.0)</span>
+      <span data-ru="Скачать LoopNotch.html (v0.6.0)">Download LoopNotch.html (v0.6.0)</span>
     </a>
     <a class="textlink" href="../#demo" data-local data-ru="На главную ←">Back to overview ←</a>
   </div>
@@ -52,7 +52,7 @@
       <p data-ru="Второй запуск pytest -q ошибочно наследовал начальную ветку feat/auth-refresh из заголовка сессии и закрывал исходное падение.">Step 3 inherited <code>feat/auth-refresh</code> from the session header, letting the pass close the original failure.</p>
     </div>
     <div class="compare-card" style="border-color:var(--accent)">
-      <h3 data-ru="LoopNotch 0.5.0">LoopNotch 0.5.0</h3>
+      <h3 data-ru="LoopNotch 0.6.0">LoopNotch 0.6.0</h3>
       <p data-ru="Успешный git switch -q сбрасывает ветку в «неизвестна». Второй запуск остаётся успешным (PASS), но помечается «Ветка неизвестна — актуальность не подтверждена», а исходная проверка остаётся в Unresolved.">Successful ref switch resets branch state without guessing <code>main</code>. Step 3 keeps PASS status, displays <strong>Last successful check · Branch unknown — relevance unconfirmed</strong>, and keeps the check in <strong>Unresolved</strong>.</p>
     </div>
   </div>
@@ -74,7 +74,7 @@
   <section style="margin-top:24px;padding-bottom:36px">
     <h2 style="margin:0 0 10px;font-size:20px" data-ru="Что именно проверяет этот тест-кейс">How to verify in 30 seconds</h2>
     <ol style="margin:0;padding-left:20px;color:var(--muted);line-height:1.8">
-      <li data-ru="Сохраните 7 строк выше в atlas-1.jsonl и откройте LoopNotch.html (v0.5.0) локально через file://.">Save the 7 lines above as <code>atlas-1.jsonl</code> and open <code>LoopNotch.html</code> (v0.5.0) via <code>file://</code>.</li>
+      <li data-ru="Сохраните 7 строк выше в atlas-1.jsonl и откройте LoopNotch.html (v0.6.0) локально через file://.">Save the 7 lines above as <code>atlas-1.jsonl</code> and open <code>LoopNotch.html</code> (v0.6.0) via <code>file://</code>.</li>
       <li data-ru="Импортируйте atlas-1.jsonl — фильтр Unresolved покажет 1 открытую проверку.">Import <code>atlas-1.jsonl</code> — <strong>Unresolved</strong> stays <strong>1</strong>.</li>
       <li data-ru="Разверните «Последняя успешная проверка» и «Передать агенту»: там отражён PASS с пометкой «Ветка неизвестна — актуальность не подтверждена», без утверждения о закрытии исходной ошибки.">Inspect <strong>Last successful check</strong> and <strong>Hand off to agent</strong>: the pass stays recorded while relevance stays unconfirmed.</li>
     </ol>
@@ -83,7 +83,7 @@
   <section id="compound" style="scroll-margin-top:96px;margin:32px 0">
     <h2 data-ru="Что означает код ошибки всей команды?">Which command failed?</h2>
     <pre class="code-block">git switch -q main &amp;&amp; false</pre>
-    <p data-ru="Git мог сменить ветку, а следующая команда false вернула код 1. По общему коду нельзя установить, на какой ветке прошёл следующий тест. Версия 0.4.1 сохраняла прежнюю ветку и коммит. Версия 0.5.0 оставляет их неизвестными до новых данных.">Git may have switched branches before the second command returned exit code 1. The combined exit code cannot tell us which branch the next test ran on. Version 0.4.1 kept the old branch and commit. Version 0.5.0 leaves both unknown until the log supplies fresh evidence.</p>
+    <p data-ru="Git мог сменить ветку, а следующая команда false вернула код 1. По общему коду нельзя установить, на какой ветке прошёл следующий тест. Версия 0.4.1 сохраняла прежнюю ветку и коммит. Версия 0.6.0 оставляет их неизвестными до новых данных.">Git may have switched branches before the second command returned exit code 1. The combined exit code cannot tell us which branch the next test ran on. Version 0.4.1 kept the old branch and commit. Version 0.6.0 leaves both unknown until the log supplies fresh evidence.</p>
     <p data-ru="Очистите отчёт. Сохраните пример ниже в compound.jsonl и импортируйте его отдельно. Должны быть видны успешный запуск и одна открытая проверка.">Clear the report. Save the example below as compound.jsonl and import it on its own. Expect a passing run and one unresolved check.</p>
     <button type="button" class="btn-small ghost" data-copy-target="compound-fixture" data-ru="Скопировать пример">Copy example</button>
     <pre class="code-block" id="compound-fixture">{"timestamp":"2026-12-01T10:00:00Z","type":"session_meta","payload":{"id":"atlas-1","cwd":"/atlas","git":{"branch":"feat/auth-refresh","commit_hash":"9fb62f671c96c02889428c0a1849287dcdfa3697"}}}
@@ -97,7 +97,7 @@
 </main>
 
 <footer class="wrap">
-  <span>LoopNotch 0.5.0 · Mozilla Public License 2.0</span>
+  <span>LoopNotch 0.6.0 · Mozilla Public License 2.0</span>
   <span><a href="../" data-local data-ru="Главная">Home</a> · <a href="../ccusage/" data-local>ccusage</a> · <a href="../guide.html" data-local data-ru="Справка">Guide</a></span>
 </footer>
 </body>

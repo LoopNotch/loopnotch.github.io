@@ -173,3 +173,36 @@ footer a:hover{color:var(--ink)}
   .hero{padding:28px 16px 24px}
   .terminal{padding:14px}
 }
+
+/* Live 0.6.0 exercise and the separate Atlas branch example */
+.branch-example{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;padding-top:46px;padding-bottom:38px;align-items:start;border-bottom:1px solid var(--line)}
+.branch-example h2{max-width:24ch;line-height:1.16;font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;margin:8px 0}
+.branch-example p{color:var(--muted);max-width:44ch}
+.exercise{min-width:0;scroll-margin-top:16px;padding:18px 22px 10px}
+.exercise h2{font-size:20px;letter-spacing:-.025em;line-height:1.25;margin:16px 0 4px}
+.exercise .try{font-size:13px;color:#c5c6e1;margin:0 0 12px}
+.exercise fieldset{margin:0;padding:0 0 10px;border:none;min-width:0}
+.exercise legend,.first-run{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border-top:1px solid var(--term-line);font:13px/1.35 ui-monospace,monospace}
+.exercise time{color:#abaecb;font-size:12px}
+.exercise legend :last-child,.first-run span{margin-left:auto;color:var(--err);font-size:12px}
+.exercise .first-run span{color:var(--ok)}
+.choices,.exercise-tools{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:12px;color:#c5c6e1}
+.choices{margin-left:48px}
+.choices span{margin-right:5px}
+.choices button{padding:7px 10px;border-radius:6px;border:1px solid #52546c;font:13px/1.4 ui-monospace,monospace;color:#ededff;min-height:38px}
+.choices button[aria-pressed=true]{background:#d0ccff;color:#1b1844;border-color:#d0ccff;font-weight:650}
+.choices button:hover{border-color:white}
+.exercise :focus-visible{outline:2px solid #e6deff;outline-offset:3px}
+.check-result{margin:4px 0 0;background:#ffffff0b;border-left:3px solid var(--warn);padding:11px 14px;font-size:13px;line-height:1.45}
+.check-result strong{color:var(--warn);font-size:14px}
+.has-failure .check-result{border-color:var(--err)}
+.has-failure .check-result strong{color:var(--err)}
+.check-result p{margin:4px 0 0;color:#d4d5e8}
+#check-next{color:white;font-weight:550}
+.exercise-tools{justify-content:space-between}
+.exercise-tools a,.exercise-tools button{color:#d0ccff;font-size:13px;padding:11px 0;text-underline-offset:3px}
+.exercise-tools button:disabled{opacity:.52;cursor:default}
+@media(max-width:920px){.branch-example{grid-template-columns:1fr;gap:24px}.branch-example .terminal{min-width:0}.hero .intro{min-width:0}}
+@media(max-width:540px){.choices{margin-left:0}.choices button{min-height:44px}.exercise legend,.first-run{gap:7px;font-size:12px}.exercise{padding:14px}.branch-example{padding-block:26px}.hero{gap:16px}.exercise-tools a,.exercise-tools button{min-height:44px}.exercise legend :last-child,.first-run span{font-size:11px}}
+.exercise-after{margin:0 0 4px;color:#c5c6e1;line-height:1.4;font-size:12px}
+#feedback-source{margin:0 0 12px;width:100%;padding:9px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px}

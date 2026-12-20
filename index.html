@@ -14,8 +14,9 @@
   <meta property="og:image" content="https://loopnotch.github.io/brand/social.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css?v=050-1">
-  <script defer src="site.js?v=050-2"></script>
+  <link rel="stylesheet" href="site.css?v=060-1">
+  <script defer src="demo/checks-060.js"></script>
+  <script defer src="site.js?v=060-1"></script>
 </head>
 <body data-title-ru="LoopNotch — Что ваш ИИ-агент действительно проверил?">
 <header><div class="wrap bar">
@@ -23,7 +24,7 @@
   <nav>
     <a href="branch-switch/" data-local data-ru="Смена ветки">Branch switch</a>
     <a href="ccusage/" data-local>ccusage</a>
-    <a href="#demo" data-ru="Пример">Example</a>
+    <a href="#checks" data-ru="Пример">Example</a>
     <a href="#screenshot" data-ru="Скриншот">Screenshot</a>
     <a href="guide.html#logs" data-ru="Где найти журналы">Find logs</a>
     <a href="guide.html#privacy" data-ru="Приватность">Privacy</a>
@@ -38,22 +39,22 @@
 <main>
   <section class="hero wrap">
     <div class="intro">
-      <a class="tag" href="https://github.com/LoopNotch/loopnotch/releases/tag/v0.5.0" target="_blank" rel="noopener noreferrer"><i aria-hidden="true"></i>v0.5.0 · MPL 2.0 ↗</a>
+      <a class="tag" href="https://github.com/LoopNotch/loopnotch/releases/tag/v0.6.0" target="_blank" rel="noopener noreferrer"><i aria-hidden="true"></i>v0.6.0 · MPL 2.0 ↗</a>
       <h1><span class="h1-lead" data-ru="Что ваш ИИ-агент">What did your AI agent</span><br><span class="h1-accent" data-ru="действительно проверил?">actually verify?</span></h1>
-      <p data-ru="Тест упал на feat/demo и прошёл на main. Нужно ли повторить его перед слиянием? LoopNotch покажет, что проверить первым и на какие записи в журналах агента опирается вывод.">A test failed on feat/demo and passed on main. Should you rerun it before merging? LoopNotch shows what to check first and links to the runs behind its recommendation.</p>
+      <p data-ru="Команда вернула код 1. Тест упал или до него не дошло? LoopNotch читает локальные журналы ИИ-агентов и показывает, что стоит перепроверить перед слиянием.">Exit code 1. Did the test fail, or did the shell never reach it? LoopNotch reads local coding agent logs and shows what to recheck before merging.</p>
       <div class="actions">
-        <a class="download" href="https://github.com/LoopNotch/loopnotch/releases/download/v0.5.0/LoopNotch.html" download="LoopNotch.html">
+        <a class="download" href="https://github.com/LoopNotch/loopnotch/releases/download/v0.6.0/LoopNotch.html" download="LoopNotch.html">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
           <span data-ru="Скачать LoopNotch.html">Download LoopNotch.html</span>
         </a>
-        <a class="textlink" href="#demo" data-ru="Интерактивный пример ↓">Try interactive demo ↓</a>
+        <a class="textlink" href="#checks" data-ru="Попробовать ↓">Try the demo ↓</a>
         <a class="textlink" href="guide.html#logs" data-ru="Найти журналы →">Find your logs →</a>
       </div>
       <small data-ru="Один HTML-файл · Работает через file:// · На сайт журналы не загружаются">One offline HTML file · Works via file:// · Do not upload real logs to this site</small>
       <div class="hero-links">
-        <a class="integration" href="#screenshot">
-          <b data-ru="В 0.5.0">New in 0.5.0</b>
-          <span data-ru="От рекомендации к записям в журнале →">Trace a recommendation to the log →</span>
+        <a class="integration" href="#demo">
+          <b data-ru="Ветки Git">Git branches</b>
+          <span data-ru="Успех на main после ошибки на другой ветке →">A pass on main after a failure elsewhere →</span>
         </a>
         <a class="integration" id="field-study" href="research/agent-checks/">
           <b data-ru="Исследование">Field study</b>
@@ -64,6 +65,53 @@
           <span data-ru="Приоритет проверок по расходу ccusage →">Prioritize checks with ccusage spend →</span>
         </a>
       </div>
+    </div>
+
+    <section class="terminal exercise" id="checks" tabindex="-1" aria-labelledby="check-title">
+      <div class="bar-top"><code>Claude Code · 05-agent-checks.jsonl</code><span class="fictional-pill" data-ru="Вымышленные данные">Synthetic log</span></div>
+      <h2 id="check-title" data-ru="Что известно о последнем тесте?">What do we know about the last test?</h2>
+      <p class="try" data-ru="Измените папку или команду. Движок пересчитает вывод.">Change the folder or command to recheck the evidence.</p>
+      <div class="first-run"><time>10:00</time><code>npm test</code><span data-ru="Успех в /app">Passed in /app</span></div>
+      <fieldset id="dir-choice">
+        <legend><time>10:01</time><code>/app $ npm test</code><span data-ru="Ошибка">Error</span></legend>
+        <div class="choices"><span data-ru="Ответ из">Reply from</span>
+          <button type="button" aria-pressed="true" data-dir="other">/other</button>
+          <button type="button" aria-pressed="false" data-dir="app">/app</button>
+        </div>
+      </fieldset>
+      <fieldset id="cmd-choice">
+        <legend><time>10:02</time><span data-ru="Запуск из /app">Run in /app</span><code>exit 1</code></legend>
+        <div class="choices">
+          <button type="button" aria-pressed="true" data-cmd="compound">cd ui &amp;&amp; npm test</button>
+          <button type="button" aria-pressed="false" data-cmd="direct">npm test</button>
+        </div>
+      </fieldset>
+      <div role="status" aria-live="polite" aria-atomic="true" class="check-result">
+        <strong id="check-verdict">Last confirmed result unavailable</strong>
+        <p id="check-evidence"></p>
+        <p id="check-next"></p>
+      </div>
+      <div class="exercise-tools">
+        <a id="sample" href="https://github.com/LoopNotch/loopnotch/blob/v0.6.0/examples/05-agent-checks.jsonl" download="05-agent-checks.jsonl" data-ru="Скачать этот JSONL ↓">Download this JSONL ↓</a>
+        <button id="restart" type="button" data-ru="Сбросить">Reset</button>
+      </div>
+      <p class="exercise-after" data-ru="Откройте скачанный JSONL в LoopNotch.html или попробуйте два своих журнала локально.">Open the sample JSONL in LoopNotch.html or try two of your own logs offline.</p>
+      <noscript>Enable JavaScript for the demo or import example 05 from the ZIP into the offline app.</noscript>
+    </section>
+  </section>
+  <section class="agents"><div class="wrap strip">
+    <span class="label" data-ru="Поддерживаемые форматы">Supported local logs</span>
+    <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" fill="#0969DA"/><path d="m6 7 3 3-3 3M10.5 13H14" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Codex</span>
+    <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="10" y1="2.5" x2="10" y2="17.5"/><line x1="2.5" y1="10" x2="17.5" y2="10"/><line x1="4.7" y1="4.7" x2="15.3" y2="15.3"/><line x1="15.3" y1="4.7" x2="4.7" y2="15.3"/></g><circle cx="10" cy="10" r="2.2" fill="#D97757"/></svg>Claude Code</span>
+    <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2" fill="none" stroke="#1F2328" stroke-width="3"/></svg>OpenCode v1 &amp; v2</span>
+    <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 16 10 4l5 12" fill="none" stroke="#5046E5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Antigravity <i data-ru="экспериментально">experimental</i></span>
+  </div></section>
+
+  <section class="branch-example wrap" aria-labelledby="branch-title">
+    <div>
+      <h2 id="branch-title" data-ru="А если тест прошёл на другой ветке?">What if the test passed on a different branch?</h2>
+      <p data-ru="На feat/demo тест упал. Выберите, где прошёл следующий запуск, и решите, стоит ли повторять проверку перед слиянием.">A test failed on feat/demo. Choose where the next run passed and decide whether to rerun it before merging.</p>
+      <a class="textlink" data-local href="branch-switch/#compound" data-ru="Проверить тихое переключение Git →">Explore a silent Git switch →</a>
     </div>
 
     <div class="terminal" id="demo" tabindex="-1" aria-label="Interactive Git branch scenario">
@@ -127,20 +175,12 @@ Relevance to feat/demo is unconfirmed; re-run on feat/demo.</pre>
       <div class="demo-footer">
         <span data-ru="Хотите проверить свой проект? Откройте HTML локально — на сайт журналы не загружаются.">Ready to check your own logs? Open the HTML locally — never upload logs here.</span>
         <div class="demo-footer-links">
-          <a href="https://github.com/LoopNotch/loopnotch/releases/download/v0.5.0/LoopNotch.html" download="LoopNotch.html" data-ru="Открыть LoopNotch.html (v0.5.0)">Get LoopNotch.html (v0.5.0)</a>
+          <a href="https://github.com/LoopNotch/loopnotch/releases/download/v0.6.0/LoopNotch.html" download="LoopNotch.html" data-ru="Открыть LoopNotch.html (v0.6.0)">Get LoopNotch.html (v0.6.0)</a>
           <a data-local href="guide.html#logs" data-ru="Где лежат журналы →">Find your logs →</a>
         </div>
       </div>
     </div>
   </section>
-
-  <section class="agents"><div class="wrap strip">
-    <span class="label" data-ru="Поддерживаемые форматы">Supported local logs</span>
-    <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" fill="#0969DA"/><path d="m6 7 3 3-3 3M10.5 13H14" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Codex</span>
-    <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="10" y1="2.5" x2="10" y2="17.5"/><line x1="2.5" y1="10" x2="17.5" y2="10"/><line x1="4.7" y1="4.7" x2="15.3" y2="15.3"/><line x1="15.3" y1="4.7" x2="4.7" y2="15.3"/></g><circle cx="10" cy="10" r="2.2" fill="#D97757"/></svg>Claude Code</span>
-    <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2" fill="none" stroke="#1F2328" stroke-width="3"/></svg>OpenCode v1 &amp; v2</span>
-    <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 16 10 4l5 12" fill="none" stroke="#5046E5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Antigravity <i data-ru="экспериментально">experimental</i></span>
-  </div></section>
 
   <section class="shot wrap" id="screenshot">
     <div class="shot-head">
@@ -150,14 +190,14 @@ Relevance to feat/demo is unconfirmed; re-run on feat/demo.</pre>
       </div>
       <a class="textlink" href="branch-switch/#compound" data-local data-ru="Воспроизвести тихий git switch →">Reproduce silent git switch →</a>
     </div>
-    <a id="preview" href="images/branches-en.png" target="_blank" rel="noopener noreferrer"><img src="images/branches-en.png" width="1560" height="1010" alt="LoopNotch 0.5.0 showing Atlas verification checks across Git branches and OpenCode" data-ru-label="LoopNotch 0.5.0: сравнение проверок между ветками и OpenCode в демо Atlas"></a>
-    <p class="shot-note"><span data-ru="Снимок интерфейса LoopNotch 0.5.0 на учебном наборе Atlas. Данные не покидают браузер.">LoopNotch 0.5.0 built-in Atlas demo (fictional data). Runs 100% locally via file://.</span> <a class="usage-link" data-local href="ccusage/" data-ru="Смотреть пример приоритета с ccusage →">Explore optional ccusage priority example →</a></p>
+    <a id="preview" href="images/branches-en.png" target="_blank" rel="noopener noreferrer"><img src="images/branches-en.png" width="1560" height="1010" alt="LoopNotch 0.6.0 showing Atlas verification checks across Git branches and OpenCode" data-ru-label="LoopNotch 0.6.0: сравнение проверок между ветками и OpenCode в демо Atlas"></a>
+    <p class="shot-note"><span data-ru="Снимок интерфейса LoopNotch 0.6.0 на учебном наборе Atlas. Данные не покидают браузер.">LoopNotch 0.6.0 built-in Atlas demo (fictional data). Runs 100% locally via file://.</span> <a class="usage-link" data-local href="ccusage/" data-ru="Смотреть пример приоритета с ccusage →">Explore optional ccusage priority example →</a></p>
   </section>
 
   <section class="wrap steps-band">
     <h2 data-ru="Как начать за две минуты">Get started in two minutes</h2>
     <ol class="steps-grid">
-      <li><b data-ru="1. Откройте один HTML-файл">1. Open one HTML file</b><span data-ru="Скачайте LoopNotch.html (v0.5.0) или распакуйте ZIP-архив с документацией и проверьте SHA-256.">Download LoopNotch.html (v0.5.0) or the release ZIP and verify SHA-256 checksums.</span></li>
+      <li><b data-ru="1. Откройте один HTML-файл">1. Open one HTML file</b><span data-ru="Скачайте LoopNotch.html (v0.6.0) или распакуйте ZIP-архив с документацией и проверьте SHA-256.">Download LoopNotch.html (v0.6.0) or the release ZIP and verify SHA-256 checksums.</span></li>
       <li><b data-ru="2. Перетащите локальные журналы">2. Drop local agent logs</b><span data-ru="Поддерживаются Codex, Claude Code, OpenCode v1/v2 (opencode session export) и Antigravity (экспериментально). Или начните со встроенного демо Atlas.">Select logs from Codex, Claude Code, OpenCode v1/v2 or Antigravity (experimental). Or try the built-in Atlas demo first.</span></li>
       <li><b data-ru="3. Проверьте сводку перед отправкой">3. Review the handoff before sharing</b><span data-ru="Сырые пути, аргументы команд, текст ошибок и суммы ccusage по умолчанию скрыты.">Raw paths, command arguments, error text, and spend totals stay omitted by default.</span></li>
     </ol>
@@ -171,13 +211,20 @@ Relevance to feat/demo is unconfirmed; re-run on feat/demo.</pre>
         <div class="card-links">
           <a data-local href="guide.html#logs" data-ru="Где лежат файлы журналов →">Where log files live →</a>
           <a data-local href="branch-switch/" data-ru="Пример тихой смены ветки →">Branch-switch example →</a>
-          <a href="https://github.com/LoopNotch/loopnotch/releases/tag/v0.5.0" target="_blank" rel="noopener noreferrer" data-ru="Архив и SHA256SUMS (v0.5.0) →">ZIP &amp; SHA256SUMS (v0.5.0) →</a>
+          <a href="https://github.com/LoopNotch/loopnotch/releases/tag/v0.6.0" target="_blank" rel="noopener noreferrer" data-ru="Архив и SHA256SUMS (v0.6.0) →">ZIP &amp; SHA256SUMS (v0.6.0) →</a>
         </div>
       </div>
 
       <div class="more-card feedback-card">
         <h3 data-ru="Обратная связь без трекеров">Quick voluntary feedback</h3>
         <p data-ru="Выберите результат работы — текст подготовится локально, вы сами решите, отправлять ли его.">Pick an outcome below — drafts stay local until you copy, email, or open GitHub.</p>
+        <label class="note-label" for="feedback-source" data-ru="На каких данных пробовали?">What did you try?</label>
+        <select id="feedback-source">
+          <option value="unspecified" data-ru="Можно пропустить">Optional</option>
+          <option value="demo" data-ru="Только учебный пример">Sample data only</option>
+          <option value="own" data-ru="Свои журналы впервые">My own logs, first time</option>
+          <option value="return" data-ru="Свои журналы повторно">My own logs, returning</option>
+        </select>
         <div class="outcome-list" role="radiogroup" aria-label="LoopNotch outcome">
           <button type="button" class="outcome-btn" data-outcome="re-run" data-ru="Помогло решить, что перезапустить.">It helped me decide what to re-run.</button>
           <button type="button" class="outcome-btn" data-outcome="repeated" data-ru="Нашёл повторяющуюся работу.">I found repeated work.</button>
@@ -190,7 +237,7 @@ Relevance to feat/demo is unconfirmed; re-run on feat/demo.</pre>
           <pre id="feedback-draft-text"></pre>
           <div class="draft-actions">
             <button type="button" id="feedback-copy" class="btn-small" data-ru="Скопировать текст">Copy message</button>
-            <a id="feedback-mailto" class="btn-small" href="mailto:ivangutenko.dev@gmail.com?subject=LoopNotch%200.5.0%20feedback" data-ru="Написать на почту">Email developer</a>
+            <a id="feedback-mailto" class="btn-small" href="mailto:ivangutenko.dev@gmail.com?subject=LoopNotch%200.6.0%20feedback" data-ru="Написать на почту">Email developer</a>
             <a class="btn-small ghost" href="https://github.com/LoopNotch/loopnotch/issues/new?template=feedback.yml" target="_blank" rel="noopener noreferrer" data-ru="GitHub Issue ↗">GitHub Issue ↗</a>
           </div>
         </div>
@@ -200,8 +247,8 @@ Relevance to feat/demo is unconfirmed; re-run on feat/demo.</pre>
 </main>
 
 <footer class="wrap">
-  <span>LoopNotch 0.5.0 · Mozilla Public License 2.0</span>
-  <span><a href="https://github.com/LoopNotch/loopnotch" target="_blank" rel="noopener noreferrer" data-ru="Исходники">Source</a> · <a href="https://github.com/LoopNotch/loopnotch/releases/tag/v0.5.0" target="_blank" rel="noopener noreferrer" data-ru="Релиз v0.5.0">Release v0.5.0</a> · <a data-local href="guide.html" data-ru="Справка">Guide</a> · <a href="mailto:ivangutenko.dev@gmail.com" data-ru="Почта">Email</a></span>
+  <span>LoopNotch 0.6.0 · Mozilla Public License 2.0</span>
+  <span><a href="https://github.com/LoopNotch/loopnotch" target="_blank" rel="noopener noreferrer" data-ru="Исходники">Source</a> · <a href="https://github.com/LoopNotch/loopnotch/releases/tag/v0.6.0" target="_blank" rel="noopener noreferrer" data-ru="Релиз v0.6.0">Release v0.6.0</a> · <a data-local href="guide.html" data-ru="Справка">Guide</a> · <a href="mailto:ivangutenko.dev@gmail.com" data-ru="Почта">Email</a></span>
 </footer>
 </body>
 </html>
