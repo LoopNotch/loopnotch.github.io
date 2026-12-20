@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>What does a green check in an AI agent log actually prove? — LoopNotch</title>
+  <meta name="description" content="We found repeated commands in 92 of 299 coding sessions. A small Bash experiment shows when a shell exit code can hide a failed or skipped test.">
+  <link rel="canonical" href="https://loopnotch.github.io/research/agent-checks/">
+  <link rel="alternate" hreflang="en" href="https://loopnotch.github.io/research/agent-checks/">
+  <link rel="alternate" hreflang="ru" href="https://loopnotch.github.io/research/agent-checks/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://loopnotch.github.io/research/agent-checks/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What does a green check in an AI agent log actually prove?">
+  <meta property="og:description" content="We found repeated commands in 92 of 299 coding sessions. A small Bash experiment shows when a shell exit code can hide a failed or skipped test.">
+  <meta property="og:url" content="https://loopnotch.github.io/research/agent-checks/">
+  <meta property="og:image" content="https://loopnotch.github.io/brand/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="study.css">
+</head>
+<body><nav><a class="brand" href="../../?lang=en"><img src="../../brand/mark.svg" alt="" width="30" height="30"><b>LoopNotch</b></a><a href="ru/" lang="ru" hreflang="ru">Русский ↗</a></nav>
+<main>
+<header><small>Field notes 01 · 20 December 2026</small><h1>What does a green check in an AI agent log actually prove?</h1>
+<p>In 92 of 299 sessions, the same command appeared at least twice. We examined 22,129 recorded runs and tested how much the next developer can infer from the last result.</p></header>
+<figure><figcaption>Two ways of counting repeats</figcaption><aside><div class="line"><span>Sessions with repeats · 92 of 299</span><b>30.8%</b></div><i aria-hidden="true"><em class="sessions"></em></i></aside><aside><div class="line"><span>Runs beyond the first · 389 of 22,129</span><b>1.76%</b></div><i aria-hidden="true"><em class="runs"></em></i></aside></figure><article id="shell">
+<p>Imagine taking over a coding task. You see <code>cd src &amp;&amp; npm test</code> twice, both times with exit code 1. How many times did the tests fail?</p>
+<details><summary>Reveal the experiment result</summary><p>In our controlled example, <strong>once</strong>. In the first run the directory was missing, so the shell stopped before the test. In the second, the directory existed and the test itself failed. Identical command strings and exit codes can hide different events.</p></details>
+<h2 id="repeats">How often did commands repeat?</h2>
+<p>We analysed each session separately with <a href="https://github.com/LoopNotch/loopnotch/releases/tag/v0.5.0">LoopNotch 0.5.0</a>. A group contains the same parsed command text in the same working directory. When the directory was missing, we used the session as the boundary. We never merged runs across sessions.</p>
+<p>Of 21,740 distinct groups, <strong>188</strong> appeared more than once. Here is how their outcomes broke down.</p>
+<table>
+<thead>
+<tr>
+<th>Outcomes within a repeated group</th>
+<th>Groups</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every run succeeded</td>
+<td>91</td>
+<td>48.4%</td>
+</tr>
+<tr>
+<td>At least one error</td>
+<td>91</td>
+<td>48.4%</td>
+</tr>
+<tr>
+<td>No recorded errors, some outcomes unknown</td>
+<td>6</td>
+<td>3.2%</td>
+</tr>
+</tbody>
+</table>
+<p>There were 389 runs beyond the first in each group. That amounts to <strong>1.76% of all runs</strong>, even though 30.8% of sessions contained a repeat. One repeat in a session with a hundred commands is enough to count the entire session.</p>
+<p>Among sessions with 1–9 runs, 6 of 68 contained a repeat. Among sessions with at least 100 runs, 28 of 63 did. A longer history offers more opportunities to see the same command twice. That tells us little about wasted time.</p>
+<p>In 47 groups we could compare two or more nonempty error outputs, each up to 100,000 characters and without truncation flags. Just five had a pair of identical outputs after parsing. Even the same failure can produce different text when a timestamp or line number changes.</p>
+<h2 id="branch">Was the failure resolved?</h2>
+<p>In 77 groups, an error was followed by a successful final run. The records supported a same-branch recovery in seven groups. For the other 70, branch evidence was insufficient. None of the 77 groups established that recovery happened only on a different branch.</p>
+<p>The distinction matters. Only <strong>seven of those 77 groups were recognised code checks</strong>. Two supported a same-branch recovery. Five lacked enough evidence. Other commands could have simply read files. Calling these 70 false test passes would misrepresent the data.</p>
+<p>Even when the branch matches, which revision passed? Of 45 groups of recognised checks, 31 ended in success. Ten of those matched a branch but lacked commit evidence. The other 21 lacked sufficient version information. Without an independent working-tree snapshot, we cannot account for uncommitted changes.</p>
+<h2 id="chains">Which checks could LoopNotch recognise?</h2>
+<p>Its strict detector recognised 62 runs in 23 sessions as code checks, including tests, builds and static analysis. We took otherwise unrecognised simple <code>&amp;&amp;</code> chains and applied the same detector to individual segments.</p>
+<p>We found <strong>217 recorded runs across 70 sessions</strong> with a check-like segment in a command chain. Repeated occurrences count separately. In 57 of those sessions the strict detector found no checks at all. Narrowing the allowed characters still left 173 runs. These are candidates for review. A shell may never reach the second step.</p>
+<p>We isolated the effect of syntax with 13 invented commands. LoopNotch recognised all 13 on their own. Prefixing each with <code>cd src &amp;&amp;</code> reduced that to zero. Piping each into <code>| tail -n 10</code> did the same. A conservative rule avoids false certainty but can hide useful clues.</p>
+<p>In a separate experiment, we replaced the test runner with a Bash function that records each call and returns failure. No project was needed.</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Test calls</th>
+<th>Shell exit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missing directory, then test via <code>&amp;&amp;</code></td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Existing directory, then test via <code>&amp;&amp;</code></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Failing test piped into <code>tail</code></td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Same pipeline with <code>pipefail</code> enabled</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A better handoff.</strong> Record the last check you can confirm ran, its own outcome and the code revision if available. If you only have the shell status, say so. For a consequential check with an ambiguous outcome, rerun it on its own against the intended revision.</p>
+<h2 id="methods">Limits of this study</h2>
+<p>We examined one private collection of logs from Codex, Claude Code, OpenCode and Antigravity, inspired by <a href="https://evren.so/obsessiondb/blog/ai-coding-agent-analytics-1573-sessions">the Rudel team's field study</a>. Their sample covered six people and 1,573 Claude Code sessions. The populations and measures differ, so we do not compare rates.</p>
+<ul>
+<li>We selected records last updated before 20 December 2026 at 00:00 UTC. From 445 candidates we excluded 44 child sessions, 7 over 32 MiB, 93 without extracted commands and 2 duplicate session IDs. For duplicate IDs we kept the larger file. Size does not guarantee completeness.</li>
+<li>Among 239 sessions without import warnings, 73 had repeats (30.5%). The main analysis also includes 60 sessions with parser warnings.</li>
+<li>One experimental format accounted for 65 of the 70 uncertain branch comparisons and 210 of the 217 candidate runs. Excluding that format left 35 of 151 sessions with repeats. Just eight groups ended in success after a failure, five with uncertain branch evidence. These proportions should not be generalised to other teams.</li>
+<li>Two counting implementations agreed on the main results. They share a parser and can share its mistakes. We did not manually label each task or measure model quality, cost or savings.</li>
+<li>We processed the records locally with networking disabled. Only aggregates and synthetic examples are shared. The author develops LoopNotch.</li>
+</ul>
+<p class="source"><a href="https://github.com/LoopNotch/loopnotch.github.io/tree/main/research/agent-checks/reproduce">Methods and code on GitHub</a> · <a href="loopnotch-study-01.zip" download>Download article and examples (ZIP, 23 KB)</a></p>
+<p><strong>Try it on your own work.</strong> Open the <a href="../../branch-switch/?lang=en#compound">branch-switch example</a> or inspect two sessions locally. Which one check would you repeat before merging? Just tell us whether the report changed your decision, confirmed it or left you unsure. Keep your logs and project details private.<br><a href="../../?lang=en#feedback">Give feedback without sharing logs →</a></p>
+</article></main>
+<footer><span>LoopNotch · 0.5.0</span><a href="ru/" lang="ru" hreflang="ru">Русский ↗</a></footer></body></html>

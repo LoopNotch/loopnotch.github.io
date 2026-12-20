@@ -277,6 +277,8 @@ function render() {
     $('#mode').ariaLabel = ru ? 'Тёмная тема' : 'Dark theme';
     $('#mode').setAttribute('aria-pressed', String(dark));
   }
+  const study = $('#field-study');
+  if (study) study.href = ru ? 'research/agent-checks/ru/' : 'research/agent-checks/';
   if ($('#preview')) $('#preview').href = $('#preview img').src = `${base}images/branches-${language}.png?v=050`;
   $$('a[href*="guide.html"], a[data-local]').forEach((a) => {
     const url = new URL(a.href);
