@@ -244,7 +244,7 @@ function renderFeedback() {
   const outcomeText = activeBtn ? activeBtn.textContent.trim() : selectedOutcome;
   const note = ($('#feedback-note')?.value || '').trim();
   const lines = [
-    'LoopNotch 0.4.2 feedback',
+    'LoopNotch 0.5.0 feedback',
     'Result: ' + outcomeText,
     ...(note ? ['Note: ' + note] : [])
   ];
@@ -252,7 +252,7 @@ function renderFeedback() {
   $('#feedback-draft-text').textContent = body;
   const mailto = $('#feedback-mailto');
   if (mailto) {
-    const subject = encodeURIComponent('LoopNotch 0.4.2 feedback');
+    const subject = encodeURIComponent('LoopNotch 0.5.0 feedback');
     mailto.href = `mailto:ivangutenko.dev@gmail.com?subject=${subject}&body=${encodeURIComponent(body)}`;
   }
   box.hidden = false;
@@ -277,7 +277,7 @@ function render() {
     $('#mode').ariaLabel = ru ? 'Тёмная тема' : 'Dark theme';
     $('#mode').setAttribute('aria-pressed', String(dark));
   }
-  if ($('#preview')) $('#preview').href = $('#preview img').src = `${base}images/branches-${language}.png?v=042`;
+  if ($('#preview')) $('#preview').href = $('#preview img').src = `${base}images/branches-${language}.png?v=050`;
   $$('a[href*="guide.html"], a[data-local]').forEach((a) => {
     const url = new URL(a.href);
     url.search = new URLSearchParams({ lang: language, theme: dark ? 'dark' : 'light' });
